@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact Us | SolveMonkey</title>
+
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons (omit if already loaded in your shared layout) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+
+<style>
+  /* ==========================================================================
+     Scoped SolveMonkey Theme Tokens (Matches Screenshot & Homepage Theme)
+     Safe to drop in without affecting global styles on other pages.
+     ========================================================================== */
+  .sm-contact-page,
+  .sm-post-ad-section {
+    --sm-hero-bg: #fff7f1;          /* Warm cream background from screenshot */
+    --sm-hero-bg-end: #fffaf6;
+    --sm-brand-orange: #fa6d2c;     /* SolveMonkey orange ("today?") */
+    --sm-brand-orange-hover: #e45a1b;
+    --sm-brand-orange-soft: #fff0e6;
+    --sm-brand-border-warm: #fde2cf;
+    --sm-dark: #23272f;             /* Primary dark charcoal text */
+    --sm-muted: #5f6978;            /* Slate body text */
+    --sm-surface: #ffffff;
+    --sm-page-bg: #fcfcfd;
+    --sm-border: #e9ecef;
+    --sm-green: #22c55e;
+    --sm-radius: 1rem;
+  }
+
+  .sm-contact-page {
+    background-color: var(--sm-page-bg);
+    color: var(--sm-dark);
+  }
+
+  /* Hero Section — Matches SolveMonkey Warm Cream Website Theme */
+  .sm-contact-header {
+    background: linear-gradient(180deg, var(--sm-hero-bg) 0%, var(--sm-hero-bg-end) 100%);
+    border-bottom: 1px solid var(--sm-brand-border-warm);
+    color: var(--sm-dark);
+  }
+
+  /* Pill Badge with Green Status Dot (from screenshot) */
+  .sm-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.45rem 1rem;
+    border-radius: 999px;
+    background-color: var(--sm-surface);
+    border: 1px solid var(--sm-brand-border-warm);
+    color: var(--sm-dark);
+    box-shadow: 0 2px 8px rgba(250, 109, 44, 0.06);
+  }
+
+  .sm-status-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: var(--sm-green);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.16);
+    flex-shrink: 0;
+  }
+
+  .sm-text-accent {
+    color: var(--sm-brand-orange);
+  }
+
+  .sm-subtitle {
+    color: var(--sm-muted);
+    max-width: 42rem;
+  }
+
+  /* Primary SolveMonkey Orange CTA Button */
+  .sm-btn-accent {
+    background-color: var(--sm-brand-orange);
+    border-color: var(--sm-brand-orange);
+    color: #ffffff;
+    font-weight: 600;
+    border-radius: 0.75rem;
+  }
+
+  .sm-btn-accent:hover,
+  .sm-btn-accent:focus {
+    background-color: var(--sm-brand-orange-hover);
+    border-color: var(--sm-brand-orange-hover);
+    color: #ffffff;
+  }
+
+  .sm-btn-outline-warm {
+    background-color: var(--sm-surface);
+    border: 1px solid var(--sm-brand-border-warm);
+    color: var(--sm-dark);
+    font-weight: 600;
+    border-radius: 0.75rem;
+  }
+
+  .sm-btn-outline-warm:hover,
+  .sm-btn-outline-warm:focus {
+    background-color: var(--sm-brand-orange-soft);
+    border-color: var(--sm-brand-orange);
+    color: var(--sm-brand-orange);
+  }
+
+  /* Elevated Cards */
+  .sm-card {
+    background-color: var(--sm-surface);
+    border: 1px solid var(--sm-border);
+    border-radius: var(--sm-radius);
+    box-shadow: 0 10px 30px -15px rgba(35, 39, 47, 0.08);
+  }
+
+  /* Topic Selector Pills */
+  .sm-topic-pills .nav-link {
+    border: 1px solid var(--sm-border);
+    color: var(--sm-dark);
+    background-color: var(--sm-surface);
+    border-radius: 0.75rem;
+    font-weight: 500;
+    transition: all 0.15s ease-in-out;
+  }
+
+  .sm-topic-pills .nav-link:hover {
+    border-color: var(--sm-brand-border-warm);
+    background-color: var(--sm-hero-bg);
+  }
+
+  .sm-topic-pills .nav-link.active {
+    background-color: var(--sm-brand-orange);
+    border-color: var(--sm-brand-orange);
+    color: #ffffff;
+  }
+
+  /* Focus ring aligned with brand orange */
+  .sm-contact-page .form-control:focus,
+  .sm-contact-page .form-select:focus,
+  .sm-post-ad-section .form-control:focus,
+  .sm-post-ad-section .form-select:focus {
+    border-color: var(--sm-brand-orange);
+    box-shadow: 0 0 0 0.2rem rgba(250, 109, 44, 0.15);
+  }
+
+  /* Layout-Safe Backend Image Wrapper */
+  .sm-media-wrapper {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: var(--sm-hero-bg);
+  }
+
+  .sm-media-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+
+  /* Post Your Ad Section (Same Warm Website Theme) */
+  .sm-post-ad-section {
+    background-color: var(--sm-surface);
+    border-top: 1px solid var(--sm-border);
+  }
+
+  .sm-post-ad-banner {
+    background: linear-gradient(135deg, var(--sm-hero-bg) 0%, #fff2e8 100%);
+    border: 1px solid var(--sm-brand-border-warm);
+    border-radius: 1.25rem;
+    color: var(--sm-dark);
+  }
+
+  .sm-step-badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    background-color: var(--sm-surface);
+    border: 1px solid var(--sm-brand-border-warm);
+    color: var(--sm-brand-orange);
+    font-weight: 700;
+  }
+
+  .sm-upload-dropzone {
+    border: 1.5px dashed var(--sm-brand-border-warm);
+    border-radius: 0.75rem;
+    background-color: var(--sm-hero-bg-end);
+    transition: border-color 0.2s ease;
+  }
+
+  .sm-upload-dropzone:hover {
+    border-color: var(--sm-brand-orange);
+  }
+</style>
+
+<main class="sm-contact-page">
+
+  <!-- =========================================================
+       1. CONTACT PAGE HERO (Matches Homepage Warm Cream Theme)
+       ========================================================= -->
+  <section class="sm-contact-header py-5">
+    <div class="container py-lg-3">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="sm-eyebrow mb-3">
+            <span class="sm-status-dot" aria-hidden="true"></span>
+            SolveMonkey Support &amp; Inquiries
+          </span>
+          <h1 class="display-5 fw-bold mb-3">
+            How can we help you <span class="sm-text-accent">today?</span>
+          </h1>
+          <p class="lead sm-subtitle mb-0">
+            Whether you need help with an active listing, account verification, safety reporting,
+            or business partnerships, route your message directly to the right team.
+          </p>
+        </div>
+        <div class="col-lg-4 text-lg-end">
+          <div class="d-inline-flex flex-wrap gap-2 justify-content-lg-end">
+            <a href="#smContactFormCard" class="btn sm-btn-outline-warm btn-lg px-4">
+              <i class="bi bi-chat-left-text me-2"></i>Contact Support
+            </a>
+            <a href="#post-your-ad" class="btn sm-btn-accent btn-lg px-4">
+              <i class="bi bi-plus-circle me-2"></i>Post Your Ad
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       2. MAIN CONTACT WORKSPACE (Asymmetric Split Grid)
+       ========================================================= -->
+  <section class="py-5">
+    <div class="container">
+      <div class="row g-4 align-items-start">
+
+        <!-- Left Column: Categorized Contact Form -->
+        <div class="col-lg-7 col-xl-8" id="smContactFormCard">
+          <div class="sm-card p-4 p-md-5">
+            <div class="mb-4">
+              <h2 class="h4 fw-bold mb-1">Send Us a Message</h2>
+              <p class="text-muted small mb-0">
+                Select an inquiry type so your request reaches the appropriate support queue.
+              </p>
+            </div>
+
+            <!-- Inquiry Type Selector -->
+            <ul class="nav nav-pills sm-topic-pills gap-2 mb-4" id="smInquiryTopicTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" type="button" data-bs-toggle="pill" data-topic="general">
+                  <i class="bi bi-chat-dots me-1"></i> General Inquiry
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" type="button" data-bs-toggle="pill" data-topic="listing_support">
+                  <i class="bi bi-tag me-1"></i> Ad &amp; Listing Help
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" type="button" data-bs-toggle="pill" data-topic="account_otp">
+                  <i class="bi bi-shield-lock me-1"></i> Account / OTP
+                </button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" type="button" data-bs-toggle="pill" data-topic="business">
+                  <i class="bi bi-briefcase me-1"></i> Business &amp; Partnerships
+                </button>
+              </li>
+            </ul>
+
+            <div id="smContactAlert" class="alert d-none" role="alert"></div>
+
+            <!-- Map action / data-api-endpoint to your existing backend contact route -->
+            <form id="smContactForm"
+                  action="/contact"
+                  method="POST"
+                  data-api-endpoint="/api/contact"
+                  class="needs-validation"
+                  novalidate>
+
+              <input type="hidden" name="inquiry_type" id="smInquiryTypeInput" value="general" />
+
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="contactName" name="name" placeholder="Full Name" required />
+                    <label for="contactName">Full Name *</label>
+                    <div class="invalid-feedback">Please enter your full name.</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="email" class="form-control" id="contactEmail" name="email" placeholder="name@example.com" required />
+                    <label for="contactEmail">Email Address *</label>
+                    <div class="invalid-feedback">Please enter a valid email address.</div>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="tel" class="form-control" id="contactPhone" name="phone" placeholder="Phone Number" />
+                    <label for="contactPhone">Phone Number (Optional)</label>
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="contactRefId" name="reference_id" placeholder="Listing or Ticket ID" />
+                    <label for="contactRefId">Listing / Reference ID (If applicable)</label>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-floating">
+                    <input type="text" class="form-control" id="contactSubject" name="subject" placeholder="Subject" required />
+                    <label for="contactSubject">Subject *</label>
+                    <div class="invalid-feedback">Please provide a short subject.</div>
+                  </div>
+                </div>
+
+                <div class="col-12">
+                  <div class="form-floating">
+                    <textarea class="form-control" id="contactMessage" name="message" placeholder="Describe your request" style="height: 140px" required></textarea>
+                    <label for="contactMessage">How can we assist you? *</label>
+                    <div class="invalid-feedback">Please enter your message.</div>
+                  </div>
+                </div>
+
+                <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pt-2">
+                  <small class="text-muted">
+                    <i class="bi bi-lock me-1"></i>
+                    Your details are used solely to respond to your inquiry.
+                  </small>
+                  <button type="submit" class="btn sm-btn-accent btn-lg px-4" id="smContactSubmitBtn">
+                    Submit Request <i class="bi bi-arrow-right ms-2"></i>
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- Right Column: Support Channels & Quick Help FAQ -->
+        <div class="col-lg-5 col-xl-4">
+          <div class="d-flex flex-column gap-4">
+
+            <div class="sm-card p-4">
+              <h3 class="h5 fw-bold mb-3">Direct Channels</h3>
+
+              <div class="d-flex align-items-start gap-3 mb-3 pb-3 border-bottom">
+                <div class="p-2 rounded-3" style="background-color: var(--sm-brand-orange-soft); color: var(--sm-brand-orange);">
+                  <i class="bi bi-envelope-check fs-5"></i>
+                </div>
+                <div>
+                  <div class="fw-semibold small">Email Support</div>
+                  <a href="mailto:support@solvemonkey.com" class="text-decoration-none text-muted small">
+                    support@solvemonkey.com
+                  </a>
+                </div>
+              </div>
+
+              <div class="d-flex align-items-start gap-3 mb-3 pb-3 border-bottom">
+                <div class="p-2 rounded-3" style="background-color: var(--sm-brand-orange-soft); color: var(--sm-brand-orange);">
+                  <i class="bi bi-shield-exclamation fs-5"></i>
+                </div>
+                <div>
+                  <div class="fw-semibold small">Trust &amp; Safety</div>
+                  <p class="text-muted small mb-0">
+                    Reporting a suspicious listing or user? Include the Listing ID in the form.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Layout-safe backend image slot (auto-hides if no backend asset is configured) -->
+              <div class="sm-media-wrapper ratio ratio-16x9 mt-2">
+                <img src="/assets/images/support-placeholder.jpg"
+                     alt="SolveMonkey Support"
+                     onerror="this.closest('.sm-media-wrapper').classList.add('d-none');" />
+              </div>
+            </div>
+
+            <div class="sm-card p-4">
+              <h3 class="h5 fw-bold mb-3">Quick Answers</h3>
+              <div class="accordion accordion-flush" id="smContactFaq">
+
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button collapsed px-0 fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#faqOne">
+                      How do I edit or remove an active ad?
+                    </button>
+                  </h4>
+                  <div id="faqOne" class="accordion-collapse collapse" data-bs-parent="#smContactFaq">
+                    <div class="accordion-body px-0 pt-0 text-muted small">
+                      Sign in to your SolveMonkey account and open your listings dashboard to update details, pause, or remove an ad.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button collapsed px-0 fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#faqTwo">
+                      I did not receive my OTP verification code.
+                    </button>
+                  </h4>
+                  <div id="faqTwo" class="accordion-collapse collapse" data-bs-parent="#smContactFaq">
+                    <div class="accordion-body px-0 pt-0 text-muted small">
+                      Verify your country code and phone number, wait briefly for SMS delivery, or use the <strong>Account / OTP</strong> tab above.
+                    </div>
+                  </div>
+                </div>
+
+                <div class="accordion-item">
+                  <h4 class="accordion-header">
+                    <button class="accordion-button collapsed px-0 fw-semibold small" type="button" data-bs-toggle="collapse" data-bs-target="#faqThree">
+                      How do I post a new listing?
+                    </button>
+                  </h4>
+                  <div id="faqThree" class="accordion-collapse collapse" data-bs-parent="#smContactFaq">
+                    <div class="accordion-body px-0 pt-0 text-muted small">
+                      Use the <strong>Post Your Ad</strong> section below to enter your category, location, price, and photos.
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================
+       3. "POST YOUR AD" SECTION (Unified SolveMonkey Warm Theme)
+       ========================================================= -->
+  <section id="post-your-ad" class="sm-post-ad-section py-5">
+    <div class="container py-lg-3">
+      <div class="sm-post-ad-banner p-4 p-lg-5">
+        <div class="row g-4 g-lg-5 align-items-center">
+
+          <!-- Left Column: Steps & Value Proposition -->
+          <div class="col-lg-5">
+            <span class="sm-eyebrow mb-3">
+              <span class="sm-status-dot" aria-hidden="true"></span>
+              Sell or Promote on SolveMonkey
+            </span>
+            <h2 class="display-6 fw-bold mb-3">
+              Post Your Ad in <span class="sm-text-accent">Minutes</span>
+            </h2>
+            <p class="sm-subtitle mb-4">
+              Reach local buyers and service seekers with a structured, easy-to-discover listing.
+            </p>
+
+            <div class="d-flex flex-column gap-3 mb-4">
+              <div class="d-flex align-items-start gap-3">
+                <span class="sm-step-badge">1</span>
+                <div>
+                  <div class="fw-semibold">Choose Category &amp; Location</div>
+                  <div class="text-muted small">Place your listing in the right marketplace feed.</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <span class="sm-step-badge">2</span>
+                <div>
+                  <div class="fw-semibold">Add Clear Photos &amp; Pricing</div>
+                  <div class="text-muted small">Accurate descriptions and clear images attract better inquiries.</div>
+                </div>
+              </div>
+              <div class="d-flex align-items-start gap-3">
+                <span class="sm-step-badge">3</span>
+                <div>
+                  <div class="fw-semibold">Publish &amp; Manage</div>
+                  <div class="text-muted small">Track responses and update your ad anytime from your account.</div>
+                </div>
+              </div>
+            </div>
+
+            <a href="/post-ad" class="btn sm-btn-outline-warm">
+              Open Full Ad Posting Page <i class="bi bi-box-arrow-up-right ms-1"></i>
+            </a>
+          </div>
+
+          <!-- Right Column: Quick Post-Your-Ad Card -->
+          <div class="col-lg-7">
+            <div class="sm-card p-4">
+              <div class="d-flex align-items-center justify-content-between mb-3">
+                <div>
+                  <h3 class="h5 fw-bold mb-0">Quick Ad Details</h3>
+                  <small class="text-muted">Connected to your existing ad-posting backend</small>
+                </div>
+                <span class="badge rounded-pill text-bg-light border">
+                  <i class="bi bi-check2-circle text-success me-1"></i>Verified Flow
+                </span>
+              </div>
+
+              <div id="smPostAdAlert" class="alert d-none" role="alert"></div>
+
+              <form id="smPostAdForm"
+                    action="/post-ad"
+                    method="POST"
+                    enctype="multipart/form-data"
+                    data-api-endpoint="/api/ads"
+                    data-categories-endpoint="/api/categories"
+                    class="needs-validation"
+                    novalidate>
+
+                <div class="row g-3">
+                  <div class="col-md-6">
+                    <label for="adCategory" class="form-label small fw-semibold">Category *</label>
+                    <select class="form-select" id="adCategory" name="category_id" required>
+                      <option value="">Loading categories...</option>
+                    </select>
+                    <div class="invalid-feedback">Please select a category.</div>
+                  </div>
+
+                  <div class="col-md-6">
+                    <label for="adCity" class="form-label small fw-semibold">City / Location *</label>
+                    <input type="text" class="form-control" id="adCity" name="location" placeholder="Enter city or locality" required />
+                    <div class="invalid-feedback">Please enter your location.</div>
+                  </div>
+
+                  <div class="col-md-8">
+                    <label for="adTitle" class="form-label small fw-semibold">Ad Title *</label>
+                    <input type="text" class="form-control" id="adTitle" name="title" placeholder="e.g., Condition, brand, model, or service name" required />
+                    <div class="invalid-feedback">Please enter an ad title.</div>
+                  </div>
+
+                  <div class="col-md-4">
+                    <label for="adPrice" class="form-label small fw-semibold">Price *</label>
+                    <div class="input-group">
+                      <span class="input-group-text"><i class="bi bi-currency-rupee"></i></span>
+                      <input type="number" min="0" step="any" class="form-control" id="adPrice" name="price" placeholder="0" required />
+                      <div class="invalid-feedback">Enter a valid price.</div>
+                    </div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="adDescription" class="form-label small fw-semibold">Description *</label>
+                    <textarea class="form-control" id="adDescription" name="description" rows="3" placeholder="Include key details, condition, and availability" required></textarea>
+                    <div class="invalid-feedback">Please add a description.</div>
+                  </div>
+
+                  <div class="col-12">
+                    <label for="adImages" class="form-label small fw-semibold">Upload Photos</label>
+                    <div class="sm-upload-dropzone p-3 text-center">
+                      <i class="bi bi-cloud-arrow-up fs-3 sm-text-accent d-block mb-1"></i>
+                      <input type="file" class="form-control form-control-sm" id="adImages" name="images[]" accept="image/*" multiple />
+                      <small class="text-muted d-block mt-1">
+                        Images are auto-fitted inside aspect-ratio containers so layouts never break.
+                      </small>
+                    </div>
+                    <div id="smAdImagePreviewGrid" class="row g-2 mt-2 d-none"></div>
+                  </div>
+
+                  <div class="col-12 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 pt-2">
+                    <small class="text-muted">
+                      <i class="bi bi-person-check me-1"></i>
+                      Uses your existing account login / OTP verification flow.
+                    </small>
+                    <button type="submit" class="btn sm-btn-accent btn-lg px-4" id="smPostAdSubmitBtn">
+                      <i class="bi bi-send me-2"></i>Publish Ad
+                    </button>
+                  </div>
+                </div>
+              </form>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Bootstrap 5.3 JS Bundle (omit if already loaded in shared layout) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  (() => {
+    'use strict';
+
+    const topicButtons = document.querySelectorAll('#smInquiryTopicTabs [data-topic]');
+    const topicInput = document.getElementById('smInquiryTypeInput');
+    topicButtons.forEach((btn) => {
+      btn.addEventListener('shown.bs.tab', () => {
+        if (topicInput) topicInput.value = btn.getAttribute('data-topic') || 'general';
+      });
+    });
+
+    function showAlert(el, type, message) {
+      if (!el) return;
+      el.className = `alert alert-${type}`;
+      el.textContent = message;
+    }
+
+    const adForm = document.getElementById('smPostAdForm');
+    const categorySelect = document.getElementById('adCategory');
+    const postAdAlert = document.getElementById('smPostAdAlert');
+
+    async function loadCategories() {
+      if (!adForm || !categorySelect) return;
+      const endpoint = adForm.dataset.categoriesEndpoint;
+      if (!endpoint) return;
+
+      try {
+        const res = await fetch(endpoint, { headers: { 'Accept': 'application/json' } });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const payload = await res.json();
+        const items = Array.isArray(payload) ? payload : (payload.data || payload.categories || []);
+
+        categorySelect.innerHTML = '';
+        if (!items.length) {
+          categorySelect.add(new Option('No categories available', ''));
+          categorySelect.disabled = true;
+          showAlert(postAdAlert, 'warning', 'Categories are currently unavailable. Please try again later or open the full Post Ad page.');
+          return;
+        }
+
+        categorySelect.add(new Option('Select a category', ''));
+        items.forEach((cat) => {
+          const id = cat.id ?? cat._id ?? cat.slug ?? cat.name;
+          const label = cat.name ?? cat.title ?? String(id);
+          categorySelect.add(new Option(label, id));
+        });
+      } catch (err) {
+        categorySelect.innerHTML = '';
+        categorySelect.add(new Option('Unable to load categories', ''));
+        categorySelect.disabled = true;
+        showAlert(postAdAlert, 'danger', 'Could not load categories from the server. No placeholder categories were substituted.');
+      }
+    }
+    loadCategories();
+
+    const imageInput = document.getElementById('adImages');
+    const previewGrid = document.getElementById('smAdImagePreviewGrid');
+    if (imageInput && previewGrid) {
+      imageInput.addEventListener('change', () => {
+        previewGrid.innerHTML = '';
+        const files = Array.from(imageInput.files || []).slice(0, 6);
+        if (!files.length) {
+          previewGrid.classList.add('d-none');
+          return;
+        }
+        previewGrid.classList.remove('d-none');
+        files.forEach((file) => {
+          if (!file.type.startsWith('image/')) return;
+          const col = document.createElement('div');
+          col.className = 'col-4 col-sm-3';
+          const wrapper = document.createElement('div');
+          wrapper.className = 'sm-media-wrapper ratio ratio-1x1 border';
+          const img = document.createElement('img');
+          img.alt = file.name;
+          img.src = URL.createObjectURL(file);
+          img.onload = () => URL.revokeObjectURL(img.src);
+          wrapper.appendChild(img);
+          col.appendChild(wrapper);
+          previewGrid.appendChild(col);
+        });
+      });
+    }
+
+    document.querySelectorAll('.needs-validation').forEach((form) => {
+      form.addEventListener('submit', async (event) => {
+        if (!form.checkValidity()) {
+          event.preventDefault();
+          event.stopPropagation();
+          form.classList.add('was-validated');
+          return;
+        }
+
+        const apiEndpoint = form.dataset.apiEndpoint;
+        if (!apiEndpoint) return;
+
+        event.preventDefault();
+        form.classList.add('was-validated');
+
+        const alertBox = form.id === 'smContactForm'
+          ? document.getElementById('smContactAlert')
+          : document.getElementById('smPostAdAlert');
+
+        const submitBtn = form.querySelector('[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+          const body = form.enctype === 'multipart/form-data'
+            ? new FormData(form)
+            : new URLSearchParams(new FormData(form));
+
+          const res = await fetch(apiEndpoint, {
+            method: form.method || 'POST',
+            body,
+            headers: { 'Accept': 'application/json' }
+          });
+
+          const data = await res.json().catch(() => ({}));
+          if (!res.ok) {
+            throw new Error(data.message || 'Request could not be completed. Please verify your inputs or login session.');
+          }
+
+          showAlert(alertBox, 'success', data.message || 'Submitted successfully.');
+          form.reset();
+          form.classList.remove('was-validated');
+          if (form.id === 'smPostAdForm' && previewGrid) {
+            previewGrid.innerHTML = '';
+            previewGrid.classList.add('d-none');
+          }
+        } catch (err) {
+          showAlert(alertBox, 'danger', err.message || 'Service is currently unavailable. Please try again shortly.');
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>

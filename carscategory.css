@@ -1,0 +1,310 @@
+/* ===== Cars page: Hero / Search + Category tabs start (append to the END of style.css; global :root variables only)
+   Layout comes from Bootstrap (grid, nav-underline, breadcrumb, form-select, utilities); this file only adds theme colours + small touches. ===== */
+.sm-cars-hero {
+  --sm-cars-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff);   /* scoped to this section, not :root */
+  padding: 96px 0 2rem;                                   /* clears the fixed navbar */
+  background:
+    radial-gradient(circle at 0 0, color-mix(in srgb, var(--secondary-color) 22%, transparent) 0%, transparent 55%),
+    linear-gradient(180deg, var(--bg-light-two) 0%, color-mix(in srgb, var(--secondary-color) 10%, #fff) 100%);
+}
+@media (min-width: 992px) { .sm-cars-hero { padding: 104px 0 2.25rem; } }
+
+/* Breadcrumb: Bootstrap component, only its CSS variables are set */
+.sm-cars-breadcrumb { --bs-breadcrumb-divider: '\203A'; --bs-breadcrumb-item-padding-x: .45rem; --bs-breadcrumb-item-active-color: var(--heading-color); --bs-breadcrumb-divider-color: var(--paragraph-color); font-size: .9rem; }
+.sm-cars-breadcrumb a { color: var(--paragraph-color); text-decoration: none; }
+.sm-cars-breadcrumb a:hover { color: var(--main-color-one); }
+.sm-cars-breadcrumb .active { font-weight: 700; }
+
+/* Heading + subtitle */
+.sm-cars-title { font-family: var(--heading-font); color: var(--heading-color); line-height: 1.15; font-size: clamp(1.9rem, 1.2rem + 2.4vw, 3rem); }
+.sm-cars-title span { color: var(--main-color-one); }
+.sm-cars-sub { color: var(--paragraph-color); max-width: 720px; font-size: clamp(.92rem, .86rem + .25vw, 1.05rem); }
+
+/* Feature highlights */
+.sm-cars-feat { font-family: var(--heading-font); font-weight: 500; font-size: .95rem; color: var(--paragraph-color-four); }
+.sm-cars-feat-ico { width: 38px; height: 38px; border-color: var(--sm-cars-line) !important; color: var(--main-color-one); font-size: 1rem; }
+
+/* Search bar (Bootstrap row g-0 + form-select / form-control; this block only adds dividers and colours) */
+.sm-cars-search { border-color: var(--sm-cars-line) !important; transition: border-color .2s ease, box-shadow .2s ease; }
+.sm-cars-search:focus-within { border-color: color-mix(in srgb, var(--main-color-one) 45%, #fff) !important; box-shadow: 0 8px 26px color-mix(in srgb, var(--main-color-one) 14%, transparent) !important; }
+.sm-cars-field { min-height: 56px; border-bottom: 1px solid var(--sm-cars-line); }
+.sm-cars-field > .bi { flex: 0 0 auto; color: var(--main-color-one); font-size: 1.05rem; }
+.sm-cars-field .form-select, .sm-cars-field .form-control { min-width: 0; font-size: .95rem; color: var(--paragraph-color-four); }
+.sm-cars-field .form-control::placeholder { color: var(--paragraph-color); opacity: .75; }
+.sm-cars-search .btn-sm-primary { min-height: 56px; border-radius: 0; font-size: 1rem; font-weight: 600; }
+@media (min-width: 576px) { .sm-cars-field--state { border-right: 1px solid var(--sm-cars-line); } }
+@media (min-width: 992px) {
+  .sm-cars-field { border-bottom: 0; }
+  .sm-cars-field--state, .sm-cars-field--city { border-right: 1px solid var(--sm-cars-line); }
+}
+
+select#smCarsState ,select#smCarsCity {
+    /* Add internal spacing */
+    padding-left: 10px !important;
+    text-indent: 5px !important;
+    
+    /* Remove the native browser arrow (prevents double arrow) */
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+    
+    /* Ensure the custom arrow is positioned correctly */
+    background-position: right 1rem center !important;
+    background-repeat: no-repeat !important;
+}
+
+/* Optional: If you want to add a tiny bit of space inside the dropdown list */
+select#smCarsState option ,select#smCarsCity option {
+    padding: 8px; /* Note: Only works in some browsers (like Firefox) */
+}
+
+/* Category tabs: Bootstrap nav-underline in one row.
+   < 992px: swipeable scroller that runs edge to edge, snaps to tabs and shows soft edge shadows only where more tabs exist (pure CSS "scroll shadows"). */
+.sm-cars-tabs { box-shadow: 0 4px 14px rgba(16, 24, 40, .04); border-color: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff) !important; }
+.sm-cars-tabs-nav {
+  --bs-nav-underline-gap: 0; --bs-nav-underline-border-width: .1875rem;
+  --bs-nav-link-color: var(--paragraph-color-four); --bs-nav-link-hover-color: var(--main-color-one);
+  --bs-nav-underline-link-active-color: var(--main-color-one);
+   margin-inline: -1rem; padding-inline: 1rem;   /* edge to edge on mobile; matches px-3 */  
+   scroll-snap-type: x proximity; scroll-padding-inline: 1rem; overscroll-behavior-x: contain;
+  scrollbar-width: none; -webkit-overflow-scrolling: touch;
+  background-color: #fff;
+  background:
+    linear-gradient(to right, #fff 30%, rgba(255, 255, 255, 0)) left center / 36px 100% no-repeat local,
+    linear-gradient(to left, #fff 30%, rgba(255, 255, 255, 0)) right center / 36px 100% no-repeat local,
+    linear-gradient(to right, rgba(16, 24, 40, .14), rgba(16, 24, 40, 0)) left center / 14px 100% no-repeat scroll,
+    linear-gradient(to left, rgba(16, 24, 40, .14), rgba(16, 24, 40, 0)) right center / 14px 100% no-repeat scroll,
+    #fff;
+}
+.sm-cars-tabs-nav::-webkit-scrollbar { display: none; }
+.sm-cars-tabs-nav .nav-item { scroll-snap-align: center; }
+.nav-underline .nav-link:focus, .nav-underline .nav-link:hover{border-bottom-color: transparent;}
+.sm-cars-tab { font-family: var(--heading-font); font-weight: 500; font-size: .92rem; }
+.sm-cars-tab.active ,.nav-link:hover{ font-weight: 600;border-bottom-color: var(--main-color-one); }
+.sm-cars-tab-ico { width: 34px; height: 34px; background: var(--bg-light-one); color: var(--paragraph-color-two); font-size: 1rem; transition: background .2s ease, color .2s ease; }
+.sm-cars-tab:hover .sm-cars-tab-ico { background: color-mix(in srgb, var(--main-color-one) 12%, #fff); color: var(--main-color-one); }
+.sm-cars-tab.active .sm-cars-tab-ico { background: var(--main-color-one); color: #fff; }
+@media (min-width: 992px) {
+  .sm-cars-tabs-nav { margin-inline: 0; padding-inline: 0; background: none; }
+  .sm-cars-tab { font-size: 1rem; }
+  .sm-cars-tab-ico { width: 36px; height: 36px; font-size: 1.1rem; }
+}
+/* ===== Cars page: Hero / Search + Category tabs end ===== */
+
+
+/* ===== Cars page: Filters + Listing start (append AFTER the hero/tabs block; global :root variables only)
+   Layout comes from Bootstrap (grid, offcanvas-lg, collapse, card, ratio, form-check, btn-group, pagination, utilities). ===== */
+.sm-cars-listing { --sm-cars-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff); background: var(--bg-light-one); }
+
+/* ---- Sidebar: sticky card on desktop (own scroll), Bootstrap offcanvas below lg ---- */
+@media (min-width: 992px) {
+  .sm-cars-sticky {
+    position: sticky; top: 84px; max-height: calc(100vh - 104px); overflow-y: auto; scrollbar-width: thin;
+    background: #fff; border: 1px solid var(--sm-cars-line); border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, .06);
+  }
+}
+.sm-cars-filters .offcanvas-body { padding: 0; }
+.sm-cars-filter-body { padding: 1rem; }
+.sm-cars-filters-heading { font-family: var(--heading-font); font-weight: 700; color: var(--heading-color); }
+.sm-cars-clear { font-size: .8rem; font-weight: 600; color: var(--main-color-one); text-decoration: none; }
+.sm-cars-clear:hover { text-decoration: underline; }
+.sm-cars-apply { position: sticky; bottom: 0; z-index: 2; margin: 0 -1rem -1rem; padding: .75rem 1rem 1rem; background: #fff; border-top: 1px solid var(--sm-cars-line); }
+
+/* ---- Filter group (fieldset + legend) ---- */
+.sm-cars-fg { border: 0; padding: 0; margin: 0 0 1.15rem; min-width: 0; }
+.sm-cars-fg-title { float: none; width: 100%; padding: 0; margin-bottom: .5rem; font-family: var(--heading-font); font-weight: 700; font-size: .9rem; color: var(--heading-color); }
+.sm-cars-filters .form-check { min-height: 0; margin-bottom: .35rem; }
+.sm-cars-filters .form-check-label { width: 100%; font-size: .85rem; color: var(--paragraph-color-two); cursor: pointer; }
+.sm-cars-count { font-size: .78rem; color: var(--paragraph-color); }
+.sm-cars-filters .form-check-input:checked { background-color: var(--main-color-one); border-color: var(--main-color-one); }
+.sm-cars-filters .form-check-input:focus,
+.sm-cars-filters .form-control:focus { border-color: color-mix(in srgb, var(--main-color-one) 55%, #fff); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--main-color-one) 20%, transparent); }
+
+/* ---- Show More / Show Less: Bootstrap collapse; the hidden part is a fixed-height, scrollable box (scrollbar only when expanded) ---- */
+.sm-cars-scroll { max-height: 200px; overflow-y: auto; padding-right: .4rem; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--main-color-one) 55%, #fff) transparent; }
+.sm-cars-scroll::-webkit-scrollbar { width: 6px; }
+.sm-cars-scroll::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--main-color-one) 55%, #fff); border-radius: 3px; }
+#smCarsPopMore .sm-cars-scroll { padding-right: 0; }   /* keeps popular brand tiles the same width as the first row */
+.sm-cars-more { font-size: .8rem; font-weight: 600; color: var(--main-color-one); text-decoration: none; }
+.sm-cars-more:hover, .sm-cars-more:focus-visible { color: color-mix(in srgb, var(--main-color-one) 85%, #000); text-decoration: underline; }
+.sm-cars-more-hide, .sm-cars-more[aria-expanded="true"] .sm-cars-more-show { display: none; }
+.sm-cars-more[aria-expanded="true"] .sm-cars-more-hide { display: inline; }
+.sm-cars-more .bi { display: inline-block; font-size: .7rem; transition: transform .2s ease; }
+.sm-cars-more[aria-expanded="true"] .bi { transform: rotate(180deg); }
+
+/* ---- Listing type segmented control (btn-group + btn-check, Bootstrap button variables) ---- */
+.sm-cars-seggroup { background: var(--bg-light-one); border-radius: 10px; padding: 3px; gap: 2px; }
+.sm-cars-seg {
+  --bs-btn-padding-x: .4rem; --bs-btn-padding-y: .35rem; --bs-btn-font-size: .8rem; --bs-btn-font-weight: 600;
+  --bs-btn-color: var(--paragraph-color-four); --bs-btn-border-color: transparent;
+  --bs-btn-hover-color: var(--main-color-one); --bs-btn-hover-bg: transparent; --bs-btn-hover-border-color: transparent;
+  --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--main-color-one); --bs-btn-active-border-color: var(--main-color-one);
+  border-radius: 8px !important;
+}
+.btn-check:focus-visible + .sm-cars-seg, .btn-check:focus-visible + .sm-cars-brand { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--main-color-one) 25%, transparent); }
+
+/* ---- Price slider (Bootstrap form-range, theme colours) ---- */
+.sm-cars-range::-webkit-slider-thumb { background-color: var(--main-color-one); }
+.sm-cars-range::-moz-range-thumb { background-color: var(--main-color-one); }
+.sm-cars-range::-webkit-slider-runnable-track { background-color: color-mix(in srgb, var(--main-color-one) 25%, #fff); }
+.sm-cars-range::-moz-range-track { background-color: color-mix(in srgb, var(--main-color-one) 25%, #fff); }
+.sm-cars-range:focus { box-shadow: none; }
+.sm-cars-range:focus::-webkit-slider-thumb { box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--main-color-one) 25%, transparent); }
+
+/* ---- Popular brand tiles (btn-check + label.btn) ---- */
+.sm-cars-brand {
+  --bs-btn-color: var(--heading-color); --bs-btn-bg: #fff; --bs-btn-border-color: var(--sm-cars-line); --bs-btn-border-radius: 10px;
+  --bs-btn-hover-color: var(--heading-color); --bs-btn-hover-bg: #fff; --bs-btn-hover-border-color: var(--main-color-one);
+  --bs-btn-active-color: var(--heading-color); --bs-btn-active-bg: color-mix(in srgb, var(--main-color-one) 8%, #fff); --bs-btn-active-border-color: var(--main-color-one);
+  font-size: .7rem; font-weight: 600;
+}
+.sm-cars-brand-logo { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; background: var(--bg-light-one); color: var(--heading-color); font-family: var(--heading-font); font-weight: 700; font-size: .9rem; }
+.sm-cars-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+
+/* ---- Toolbar ---- */
+.sm-cars-found { font-family: var(--heading-font); font-weight: 600; font-size: 1.05rem; color: var(--heading-color); }
+.sm-cars-found strong { color: var(--main-color-one); }
+
+/* ---- Car card (Bootstrap card + ratio) ---- */
+.sm-cars-card { --bs-card-border-color: var(--sm-cars-line); --bs-card-border-radius: 16px; --bs-card-inner-border-radius: 15px; box-shadow: 0 2px 10px rgba(16, 24, 40, .04); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.sm-cars-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--main-color-one) 35%, #fff); box-shadow: 0 14px 28px color-mix(in srgb, var(--main-color-one) 14%, transparent); }
+.sm-cars-media { background: linear-gradient(135deg, #EEF4FB, #F8FAFD); border-radius: 15px 15px 0 0; overflow: hidden; }
+.sm-cars-media img { object-fit: cover; }
+.sm-cars-media img.sm-cars-ph { object-fit: contain; padding: 12px; }          /* placeholder illustration only: remove class for real photos */
+.sm-cars-type { padding: .35rem .6rem; border-radius: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+.sm-cars-type--sell     { background: var(--main-color-one); color: #fff; }
+.sm-cars-type--exchange { background: var(--bg-dark-two); color: #fff; }
+.sm-cars-type--rent     { background: var(--secondary-color); color: var(--heading-color); }
+.sm-cars-name { font-family: var(--heading-font); font-weight: 600; font-size: .98rem; }
+.sm-cars-name a { color: var(--heading-color); }
+/* .sm-cars-name a:hover { color: var(--main-color-one); } */
+.sm-cars-price { font-family: var(--heading-font); font-weight: 700; font-size: 1.15rem; color: var(--main-color-one); }
+.sm-cars-neg { padding: .3rem .5rem; font-size: .66rem; font-weight: 600; text-transform: uppercase; background: #DCF5E7; color: #1B8A55; }
+.sm-cars-neg--fixed { background: color-mix(in srgb, var(--paragraph-color-three) 40%, #fff); color: var(--paragraph-color-four); }
+.sm-cars-meta li { display: flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--paragraph-color-two); }
+/* .sm-cars-meta .bi, .sm-cars-foot .bi { color: var(--main-color-one); } */
+.sm-cars-foot { font-size: .75rem; color: var(--paragraph-color); border-color: var(--sm-cars-line) !important; }
+
+/* ---- Pagination (Bootstrap component, theme via its variables) ---- */
+.sm-cars-pagination {
+  --bs-pagination-color: var(--paragraph-color-four); --bs-pagination-hover-color: var(--main-color-one); --bs-pagination-focus-color: var(--main-color-one);
+  --bs-pagination-border-color: var(--sm-cars-line); --bs-pagination-border-radius: 10px; --bs-pagination-hover-bg: var(--bg-light-two);
+  --bs-pagination-focus-box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--main-color-one) 20%, transparent);
+  --bs-pagination-active-bg: var(--main-color-one); --bs-pagination-active-border-color: var(--main-color-one); --bs-pagination-active-color: #fff;
+  gap: .35rem;
+}
+.sm-cars-pagination .page-link { border-radius: 10px; min-width: 40px; text-align: center; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) { .sm-cars-card, .sm-cars-more .bi { transition: none; } .sm-cars-card:hover { transform: none; } }
+/* ===== Cars page: Filters + Listing end ===== */
+
+
+/* ===== Exchange information section start (shared by all category pages; append to style.css; global :root variables only) ===== */
+.sm-exinfo { --sm-exinfo-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff); background: #fff; }
+.sm-exinfo-label { font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--main-color-one); }
+.sm-exinfo-title { font-family: var(--heading-font); font-weight: 700; color: var(--heading-color); font-size: clamp(1.5rem, 1.1rem + 1.4vw, 2.1rem); }
+.sm-exinfo-sub { max-width: 640px; color: var(--paragraph-color); font-size: .95rem; }
+
+/* Step cards (Bootstrap card + grid) */
+.sm-exinfo-card { --bs-card-bg: var(--bg-light-two); --bs-card-border-color: color-mix(in srgb, var(--main-color-one) 18%, #fff); --bs-card-border-radius: 16px; box-shadow: 0 2px 10px rgba(16, 24, 40, .04); }
+.sm-exinfo-step { padding: .45rem .85rem; background: var(--main-color-one); color: #fff; font-size: .7rem; letter-spacing: .14em; font-weight: 700; }
+.sm-exinfo-ico { width: 46px; height: 46px; background: #fff; border: 1px solid var(--sm-exinfo-line); color: var(--main-color-one); font-size: 1.3rem; box-shadow: 0 2px 6px rgba(16, 24, 40, .05); }
+.sm-exinfo-card-title { font-family: var(--heading-font); font-weight: 600; font-size: 1.05rem; color: var(--heading-color); margin-bottom: .4rem; }
+.sm-exinfo-card-text { font-size: .9rem; line-height: 1.6; color: var(--paragraph-color); }
+
+/* Example exchange */
+.sm-exinfo-example { background: var(--bg-light-one); border: 1px dashed color-mix(in srgb, var(--paragraph-color-three) 90%, #fff); border-radius: 16px; }
+.sm-exinfo-example-title { font-family: var(--heading-font); font-weight: 600; font-size: .9rem; color: var(--heading-color); }
+.sm-exinfo-example-title .bi { color: var(--main-color-one); margin-right: .35rem; }
+.sm-exinfo-item { --bs-card-border-color: var(--sm-exinfo-line); --bs-card-border-radius: 14px; box-shadow: 0 2px 10px rgba(16, 24, 40, .05); }
+.sm-exinfo-item .flex-grow-1 { min-width: 0; }
+.sm-exinfo-thumb { flex: 0 0 56px; width: 56px; height: 56px; border-radius: 10px; overflow: hidden; background: linear-gradient(135deg, #EEF4FB, #F8FAFD); }
+.sm-exinfo-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 6px; }
+.sm-exinfo-item-label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--main-color-one); }
+.sm-exinfo-item-name { font-family: var(--heading-font); font-weight: 600; font-size: .98rem; color: var(--heading-color); }
+.sm-exinfo-item-meta { font-size: .8rem; color: var(--paragraph-color); }
+.sm-exinfo-item-meta strong { color: var(--paragraph-color-four); }
+.sm-exinfo-extra { min-width: 150px; }
+.sm-exinfo-extra-label { font-size: .72rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--paragraph-color); }
+.sm-exinfo-extra-amount { font-family: var(--heading-font); font-weight: 700; font-size: 1.2rem; color: var(--main-color-one); line-height: 1.2; }
+.sm-exinfo-extra .bi { color: var(--main-color-one); font-size: 1.25rem; }
+.sm-exinfo-example .btn-sm-primary { padding: .75rem 1.5rem; font-weight: 600; white-space: nowrap; }
+
+/* Trust indicators */
+.sm-exinfo-trust li { font-size: .88rem; font-weight: 600; color: var(--paragraph-color-four); }
+.sm-exinfo-trust .bi { color: var(--main-color-one); font-size: 1rem; }
+/* ===== Exchange information section end ===== */
+
+/* ===== SolveMonkey Assured + Top Valued Deals start (append to style.css; global :root variables only)
+   Layout comes from Bootstrap (grid, card, ratio, modal, badge, btn-link, utilities). ===== */
+
+/* ---------- SolveMonkey Assured (dark) ---------- */
+.sm-assured {
+  --sm-assured-green: #4ADE80;                                   /* scoped to this section, not :root */
+  background-color: var(--bg-dark-one);
+  background-image: radial-gradient(circle at 92% 6%, color-mix(in srgb, var(--main-color-one) 22%, transparent) 0%, transparent 42%);
+}
+.sm-assured-label { font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--main-color-three); }
+.sm-assured-title { font-family: var(--heading-font); font-weight: 700; color: #fff; font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem); }
+.sm-assured-what { --bs-btn-color: var(--paragraph-color-three); --bs-btn-hover-color: #fff; font-size: .8rem; font-weight: 600; text-underline-offset: 3px; }
+.sm-assured-sub { max-width: 480px; font-size: .95rem; color: var(--paragraph-color-three); }
+
+.sm-assured-card {
+  --bs-card-bg: var(--bg-dark-two); --bs-card-border-color: rgba(255, 255, 255, .08); --bs-card-border-radius: 16px; --bs-card-color: var(--paragraph-color-three);
+  transition: transform .25s ease, border-color .25s ease;
+}
+.sm-assured-card:hover { transform: translateY(-3px); border-color: color-mix(in srgb, var(--main-color-one) 45%, transparent); }
+.sm-assured-ico { width: 46px; height: 46px; border-radius: 12px; background: color-mix(in srgb, var(--main-color-one) 18%, var(--bg-dark-two)); color: var(--main-color-three); font-size: 1.25rem; }
+.sm-assured-card-title { font-family: var(--heading-font); font-weight: 600; font-size: 1.05rem; color: #fff; margin-bottom: .45rem; }
+.sm-assured-card-text { font-size: .88rem; line-height: 1.6; color: var(--paragraph-color-three); margin-bottom: 1rem; }
+.sm-assured-more { --bs-btn-color: var(--sm-assured-green); --bs-btn-hover-color: #86EFAC; font-size: .85rem; font-weight: 600; text-decoration: none; }
+.sm-assured-more:hover { text-decoration: underline; }
+.sm-assured-modal .modal-content { border: 0; border-radius: 16px; }
+.sm-assured-modal .modal-title { font-family: var(--heading-font); font-weight: 700; color: var(--heading-color); }
+.sm-assured-modal .modal-body { font-size: .92rem; color: var(--paragraph-color-two); }
+.sm-assured-modal .bi { color: var(--main-color-one); margin-top: .2rem; }
+
+/* ---------- Top Valued Deals (light) ---------- */
+.sm-deals { --sm-deals-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff); background: var(--bg-light-one); }
+.sm-deals-label { font-size: .72rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--main-color-one); }
+.sm-deals-pill { padding: .4rem .75rem; background: #DCF5E7; color: #1B8A55; font-size: .68rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.sm-deals-title { font-family: var(--heading-font); font-weight: 700; color: var(--heading-color); font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.25rem); }
+.sm-deals-sub { max-width: 560px; font-size: .95rem; color: var(--paragraph-color); }
+.sm-deals-all { font-family: var(--heading-font); font-weight: 600; font-size: .95rem; color: var(--main-color-one); text-decoration: none; white-space: nowrap; }
+.sm-deals-all:hover, .sm-deals-all:focus-visible { color: color-mix(in srgb, var(--main-color-one) 85%, #000); text-decoration: underline; }
+
+.sm-deals-card { --bs-card-border-color: var(--sm-deals-line); --bs-card-border-radius: 16px; box-shadow: 0 2px 10px rgba(16, 24, 40, .05); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+.sm-deals-card:hover { transform: translateY(-4px); border-color: color-mix(in srgb, var(--main-color-one) 35%, #fff); box-shadow: 0 14px 28px color-mix(in srgb, var(--main-color-one) 14%, transparent); }
+.sm-deals-media { background: linear-gradient(135deg, #EEF4FB, #F8FAFD); border-radius: 15px 15px 0 0; overflow: hidden; }
+.sm-deals-media img { object-fit: cover; }
+.sm-deals-media img.sm-deals-ph { object-fit: contain; padding: 12px; }          /* placeholder only: remove class for real photos */
+.sm-deals-off { padding: .4rem .6rem; border-radius: 6px; background: #1B8A55; color: #fff; font-size: .66rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+.sm-deals-name { font-family: var(--heading-font); font-weight: 600; font-size: 1rem; }
+.sm-deals-name a { color: var(--heading-color); }
+.sm-deals-name a:hover { color: var(--main-color-one); }
+.sm-deals-meta { font-size: .8rem; color: var(--paragraph-color); }
+.sm-deals-price { font-family: var(--heading-font); font-weight: 700; font-size: 1.3rem; color: var(--heading-color); }
+.sm-deals-old { font-size: .85rem; color: var(--paragraph-color); }
+.sm-deals-foot { font-size: .78rem; color: var(--paragraph-color); border-color: var(--sm-deals-line) !important; }
+.sm-deals-foot .bi { color: var(--main-color-one); }
+.sm-deals-hl { font-weight: 700; }
+.sm-deals-hl--hot  { color: color-mix(in srgb, var(--main-color-one) 85%, #000); }
+.sm-deals-hl--good { color: #1B8A55; }
+.sm-deals-hl .bi { color: inherit; }
+
+@media (prefers-reduced-motion: reduce) { .sm-assured-card, .sm-deals-card { transition: none; } .sm-assured-card:hover, .sm-deals-card:hover { transform: none; } }
+/* ===== SolveMonkey Assured + Top Valued Deals end ===== */
+
+/* ===== Image safety: any backend image size stays inside its wrapper ===== */
+/* 1. Slider items must not grow because of their content */
+.sm-feat-item, .sm-slider-item { min-width: 0; }
+
+/* 2. Wrapper keeps the fixed ratio; the image is taken out of the flow so its own size can never change the layout */
+.sm-feat-media, .sm-hcard-img { position: relative; overflow: hidden; }
+.sm-feat-media img, .sm-hcard-img img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%; max-width: 100%;
+  object-fit: cover; display: block;
+}
+/* placeholder drawings still show fully (no crop) */
+.sm-feat-media img.sm-ph, .sm-hcard-img img.sm-ph { object-fit: contain; }

@@ -1,0 +1,1417 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Us | Solve Monkey</title>
+    <meta
+      name="description"
+      content="Solve Monkey is an Indian marketplace where you can buy, sell and exchange products with genuine users."
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="aboutus.css" />
+  </head>
+  <body>
+    <!-- Navbar start-->
+    <header class="fixed-top">
+      <nav
+        class="navbar navbar-expand-lg sm-navbar"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-lg-4 px-xl-5">
+          <!-- Brand logo start-->
+          <a class="navbar-brand me-lg-4" href="index.html">
+            <span class="d-block sm-logo-wrap">
+              <img src="solve-logo.png" alt="Solve Monkey" />
+            </span>
+          </a>
+          <!-- Brand logo end-->
+
+          <!-- Mobile toggler -->
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#smNavbar"
+            aria-controls="smNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="bi bi-list fs-2"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="smNavbar">
+            <!-- Menu links start-->
+            <ul class="navbar-nav align-items-lg-center gap-lg-4 me-lg-4">
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="#">All Ads</a>
+              </li>
+
+              <!-- Categories mega dropdown start (data-bs-auto-close="outside" keeps it open while switching tabs) -->
+              <li class="nav-item dropdown sm-dropdown">
+                <a
+                  class="nav-link sm-link dropdown-toggle active"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                >
+                  Categories <i class="bi bi-chevron-down ms-1"></i>
+                </a>
+
+                <div class="dropdown-menu sm-mega">
+                  <div class="row g-2">
+                    <!-- Left: main categories (Bootstrap vertical pills, no custom JS) -->
+                    <div class="col-lg-5 border-lg-end">
+                      <div
+                        class="nav flex-column nav-pills sm-cat-pills"
+                        role="tablist"
+                        aria-orientation="vertical"
+                      >
+                        <button
+                          class="nav-link active"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-mobiles"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-phone cat-icon"></i> Mobiles
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-bikes"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-bicycle cat-icon"></i> Bikes
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-cars"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-car-front cat-icon"></i> Cars
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-properties"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-house-door cat-icon"></i> Properties
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Right: sub categories (loop these from backend categories) -->
+                    <div class="col-lg-7">
+                      <div class="tab-content ps-lg-2">
+                        <div
+                          class="tab-pane fade show active"
+                          id="cat-mobiles"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/mobiles"
+                            >View all Mobiles</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/mobiles/mobile-phones"
+                            >Mobile Phones</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-bikes"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/bikes"
+                            >View all Bikes</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/motorcycles"
+                            >Motorcycles</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/scooters"
+                            >Scooters</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/bicycles"
+                            >Bicycles</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-cars"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/cars"
+                            >View all Cars</a
+                          >
+                          <!-- <a class="sm-sub-link" href="https://solvemonkey.com/product-category/cars/cars">Cars</a> -->
+                          <a class="sm-sub-link" href="./carcategory.html"
+                            >Cars</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-properties"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/properties"
+                            >View all Properties</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/houses-apartments"
+                            >Houses &amp; Apartments</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/lands-plots"
+                            >Lands &amp; Plots</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/shops-offices"
+                            >Shops &amp; Offices</a
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <!-- Categories mega dropdown end-->
+
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="aboutus.html">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="contactus.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="#">Company Offer</a>
+              </li>
+            </ul>
+            <!-- Menu links end-->
+
+            <!-- Actions (messages + login) start-->
+            <div
+              class="d-flex align-items-center gap-3 ms-lg-auto my-3 my-lg-0"
+            >
+              <!-- Messages: replace 0 with backend unread count -->
+              <a
+                class="sm-icon-btn"
+                href="https://solvemonkey.com/message"
+                aria-label="Messages"
+              >
+                <i class="bi bi-envelope"></i><span class="sm-badge">0</span>
+              </a>
+              <span class="vr d-none d-lg-block"></span>
+              <!-- Login: keep your existing login modal trigger/attributes here -->
+              <a
+                class="btn btn-sm-outline d-inline-flex align-items-center gap-2"
+                href="#"
+              >
+                <i class="bi bi-person"></i> Login
+              </a>
+            </div>
+            <!-- Actions (messages + login) end-->
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- Navbar end-->
+
+    <!-- About: Hero start-->
+    <section class="sm-about-hero" aria-labelledby="smAboutHeroTitle">
+      <div class="container">
+        <div class="row align-items-center g-4 g-xl-5">
+          <!-- Left column: text -->
+          <div class="col-lg-6">
+            <span class="badge rounded-pill sm-about-pill mb-3"
+              ><i class="bi bi-stars me-2" aria-hidden="true"></i>About
+              SolveMonkey</span
+            >
+
+            <h1 class="sm-about-hero-title fw-bold mb-3" id="smAboutHeroTitle">
+              More than a marketplace. A smarter way to
+              <span>buy, sell and exchange.</span>
+            </h1>
+
+            <p class="sm-about-hero-text mb-4">
+              Solve Monkey is an Indian marketplace where you can sell what you
+              no longer need, find what you do, and swap with people who want
+              what you have.
+            </p>
+
+            <!-- Buttons: full width on phones, side by side from sm -->
+            <div class="d-grid gap-2 d-sm-flex gap-sm-3 mb-4">
+              <!-- #smAboutStory = id of the next (Our Story) section -->
+              <a href="#smAboutStory" class="btn btn-sm-primary sm-about-btn"
+                >Read Our Story
+                <i class="bi bi-arrow-down ms-2" aria-hidden="true"></i
+              ></a>
+              <a href="#" class="btn sm-about-btn sm-about-btn--light"
+                >Browse Ads
+                <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i
+              ></a>
+            </div>
+
+            <hr class="sm-about-hero-divider" />
+
+            <!-- Three feature items -->
+            <ul
+              class="sm-about-hero-feats list-unstyled d-flex flex-wrap align-items-center mb-0"
+            >
+              <li>
+                <i class="bi bi-bag-check" aria-hidden="true"></i>Easy Buying
+              </li>
+              <li>
+                <i class="bi bi-tag" aria-hidden="true"></i>Simple Selling
+              </li>
+              <li>
+                <i class="bi bi-arrow-left-right" aria-hidden="true"></i>Direct
+                Swaps
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right column: layered image card -->
+          <div class="col-lg-6">
+            <div class="sm-about-hero-visual ms-lg-auto">
+              <!-- 1. Peach frame behind the card, offset to the bottom-right -->
+              <span class="sm-about-hero-frame" aria-hidden="true"></span>
+
+              <!-- 2. Main image card. Any backend image is cropped to fit (never stretched, never overflows).
+               The orange/coral background shows while the image loads or if it has transparent areas. -->
+              <div class="sm-about-hero-card">
+                <div class="ratio ratio-1x1 sm-about-hero-media">
+                  <img
+                    src="https://solvemonkey.com/assets/img/hero/aboutHero.png"
+                    alt="Solve Monkey user holding a laptop and giving a thumbs up"
+                    loading="eager"
+                  />
+                </div>
+              </div>
+
+              <!-- 3. Floating cards (outside the card so they can overlap its edges) -->
+              <div
+                class="card sm-about-float sm-about-float--tl flex-row align-items-center gap-2"
+              >
+                <span
+                  class="sm-about-float-ico sm-about-float-ico--orange"
+                  aria-hidden="true"
+                  ><i class="bi bi-arrow-left-right"></i
+                ></span>
+                <div>
+                  <strong class="d-block">Buy &bull; Sell &bull; Swap</strong>
+                  <span>All on one platform</span>
+                </div>
+              </div>
+              <div
+                class="card sm-about-float sm-about-float--br flex-row align-items-center gap-2"
+              >
+                <span
+                  class="sm-about-float-ico sm-about-float-ico--lilac"
+                  aria-hidden="true"
+                  ><i class="bi bi-shield-check"></i
+                ></span>
+                <div>
+                  <strong class="d-block">Built for Everyday Deals</strong>
+                  <span>Connect directly with users</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About: Hero end-->
+
+    <!-- About: Marquee start (pure CSS, seamless loop: the group is written twice and the track moves by exactly one group) -->
+    <section class="sm-about-marquee" aria-label="What Solve Monkey is about">
+      <div class="sm-about-marquee-track">
+        <ul class="sm-about-marquee-group list-unstyled mb-0">
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+        </ul>
+        <ul
+          class="sm-about-marquee-group list-unstyled mb-0"
+          aria-hidden="true"
+        >
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-recycle" aria-hidden="true"></i><span>Reuse</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-people" aria-hidden="true"></i><span>Connect</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-bag-check" aria-hidden="true"></i><span>Buy</span>
+          </li>
+          <li class="sm-about-marquee-item">
+            <i class="bi bi-tag" aria-hidden="true"></i><span>Sell</span>
+          </li>
+          <li class="sm-about-marquee-item sm-about-marquee-item--hl">
+            <i class="bi bi-arrow-left-right" aria-hidden="true"></i
+            ><span>Exchange</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- About: Marquee end-->
+
+    <!-- About: Our Story start-->
+    <section
+      class="sm-about-story py-4 py-lg-5"
+      id="smAboutStory"
+      aria-labelledby="smAboutStoryTitle"
+    >
+      <div class="container">
+        <!-- Mobile: stacked (image first). From md (tablet) upwards: two columns -->
+        <div class="row align-items-center g-4">
+          <!-- Left column: product collage start-->
+          <div class="col-md-6 col-lg-5">
+            <!-- Single image wrapper: fixed 1:1 box (Bootstrap .ratio). Any backend image is cropped to fit, never stretched -->
+            <div class="sm-about-story-media ratio ratio-1x1">
+              <img
+                src="https://solvemonkey.com/assets/img/gallery/about5.png"
+                alt="Collage of products that can be exchanged on Solve Monkey: shoes, phone, watch, headphones and more"
+                loading="lazy"
+              />
+            </div>
+          </div>
+          <!-- Left column: product collage end-->
+
+          <!-- Right column: story content start (offset-lg-1 adds breathing space on desktop) -->
+          <div class="col-md-6 col-lg-6 offset-lg-1">
+            <!-- Eyebrow: short line + label -->
+            <span
+              class="sm-about-story-eyebrow d-flex align-items-center gap-2 mb-2"
+              >Our Story</span
+            >
+
+            <!-- Main heading -->
+            <h2
+              class="sm-about-story-title fw-bold mb-3"
+              id="smAboutStoryTitle"
+            >
+              A simple question that started it all
+            </h2>
+
+            <!-- Highlighted intro (vertical orange border on the left) -->
+            <p class="sm-about-story-lead mb-3">
+              Many sites let you sell or buy. But what if you want to swap?
+            </p>
+
+            <!-- Description -->
+            <p class="sm-about-story-text mb-0">
+              Many people want to exchange items for different reasons, and most
+              platforms were not built for that. That gap is where Solve Monkey
+              began. We started in 2022 with one goal: a place where you can
+              buy, sell, or exchange almost anything, from a sofa to a vehicle.
+            </p>
+
+            <!-- Timeline start (progress + dots are driven by about-story.js) -->
+            <div class="sm-about-tl-wrap mt-3" id="smAboutTl">
+              <!-- Dotted track + solid progress line (decorative) -->
+              <div class="sm-about-tl-track" aria-hidden="true">
+                <span class="sm-about-tl-progress"></span>
+              </div>
+
+              <ol class="sm-about-tl list-unstyled mb-0">
+                <!-- Item 1 -->
+                <li class="sm-about-tl-item">
+                  <span class="sm-about-tl-dot" aria-hidden="true"></span>
+                  <h3 class="sm-about-tl-title">
+                    <span class="sm-about-tl-year">2020</span> &bull; The idea
+                  </h3>
+                  <p class="sm-about-tl-text mb-0">
+                    We noticed people wanted to swap, not just sell. So we
+                    started shaping a platform around exchange.
+                  </p>
+                </li>
+                <!-- Item 2 -->
+                <li class="sm-about-tl-item">
+                  <span class="sm-about-tl-dot" aria-hidden="true"></span>
+                  <h3 class="sm-about-tl-title">
+                    <span class="sm-about-tl-year">2022</span> &bull; Our story
+                    begins
+                  </h3>
+                  <p class="sm-about-tl-text mb-0">
+                    Solve Monkey opened as a marketplace to buy, sell and
+                    exchange new or second-hand products.
+                  </p>
+                </li>
+                <!-- Item 3 -->
+                <li class="sm-about-tl-item">
+                  <span class="sm-about-tl-dot" aria-hidden="true"></span>
+                  <h3 class="sm-about-tl-title">
+                    <span class="sm-about-tl-year">Today</span> &bull; One deal
+                    at a time
+                  </h3>
+                  <p class="sm-about-tl-text mb-0">
+                    One of the first platforms in India built around exchanging
+                    items, from phones and bikes to cars and properties.
+                  </p>
+                </li>
+              </ol>
+            </div>
+            <!-- Timeline end-->
+          </div>
+          <!-- Right column: story content end-->
+        </div>
+      </div>
+    </section>
+    <!-- About: Our Story end-->
+
+    <!-- About: Vision & Mission start-->
+    <section class="sm-about-vm" aria-labelledby="smAboutVmTitle">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <!-- Left column: story + stats start-->
+          <div class="col-lg-6">
+            <span class="sm-about-vm-eyebrow d-block mb-2">Why we exist</span>
+            <h2 class="sm-about-vm-title fw-bold mb-3" id="smAboutVmTitle">
+              One-Stop Destination to Exchange, Sell &amp; Buy
+            </h2>
+
+            <p class="sm-about-vm-text mb-3">
+              SolveMonkey was born in Jaipur with a simple frustration: selling
+              something you own and buying what you need shouldn&rsquo;t cost
+              you commissions, middlemen, or weeks of waiting.
+            </p>
+            <p class="sm-about-vm-text mb-0">
+              So we built a marketplace where a car owner can swap their old car
+              for a newer one, where a student can sell a phone directly to
+              another student, and where a family in one city can exchange with
+              a family in another &mdash; safely, transparently, and at zero
+              commission.
+            </p>
+
+            <!-- Stats: 2 x 2 on phones, 4 in a row from sm up.
+             Replace the numbers with your real figures. -->
+            <div
+              class="row row-cols-2 row-cols-sm-4 g-3 text-center mt-3 mt-lg-4"
+            >
+              <div class="col">
+                <p class="sm-about-vm-stat mb-1">25K+</p>
+                <p class="sm-about-vm-stat-label mb-0">Live Ads</p>
+              </div>
+              <div class="col">
+                <p class="sm-about-vm-stat mb-1">120+</p>
+                <p class="sm-about-vm-stat-label mb-0">Cities Covered</p>
+              </div>
+              <div class="col">
+                <p class="sm-about-vm-stat mb-1">60K+</p>
+                <p class="sm-about-vm-stat-label mb-0">Happy Users</p>
+              </div>
+              <div class="col">
+                <p class="sm-about-vm-stat mb-1">0%</p>
+                <p class="sm-about-vm-stat-label mb-0">Commission</p>
+              </div>
+            </div>
+          </div>
+          <!-- Left column end-->
+
+          <!-- Right column: Vision + Mission cards start.
+           Tablet (md): two cards side by side. Desktop (lg): stacked. Phones: stacked. -->
+          <div class="col-lg-6">
+            <div class="row g-3">
+              <!-- Vision card (dark) start-->
+              <div class="col-md-6 col-lg-12">
+                <article
+                  class="sm-about-vm-card sm-about-vm-card--vision h-100"
+                >
+                  <span class="sm-about-vm-icon" aria-hidden="true"
+                    ><i class="bi bi-eye"></i
+                  ></span>
+                  <h3 class="sm-about-vm-card-title">Our Vision</h3>
+                  <p class="sm-about-vm-card-text mb-0">
+                    A world where everything you own holds value forever &mdash;
+                    where upgrading never means wasting, and every exchange
+                    builds a more sustainable, sharing economy.
+                  </p>
+                </article>
+              </div>
+              <!-- Vision card end-->
+
+              <!-- Mission card (light) start-->
+              <div class="col-md-6 col-lg-12">
+                <article
+                  class="sm-about-vm-card sm-about-vm-card--mission h-100"
+                >
+                  <span class="sm-about-vm-icon" aria-hidden="true"
+                    ><i class="bi bi-rocket-takeoff"></i
+                  ></span>
+                  <h3 class="sm-about-vm-card-title">Our Mission</h3>
+                  <p class="sm-about-vm-card-text mb-0">
+                    To make buying, selling and exchanging effortless for every
+                    Indian &mdash; with verified users, fair valuations and
+                    direct deals that save real money on every transaction.
+                  </p>
+                </article>
+              </div>
+              <!-- Mission card end-->
+            </div>
+          </div>
+          <!-- Right column end-->
+        </div>
+      </div>
+    </section>
+    <!-- About: Vision & Mission end-->
+
+    <!-- About: Problem We Solve start-->
+    <section class="sm-about-problem" aria-labelledby="smAboutProblemTitle">
+      <div class="container">
+        <div class="row align-items-center g-4 g-lg-5">
+          <!-- Left column: main content start-->
+          <div class="col-lg-5">
+            <span
+              class="sm-about-problem-eyebrow d-flex align-items-center gap-2 mb-3"
+              >The problem we solve</span
+            >
+
+            <h2
+              class="sm-about-problem-title fw-bold mb-3"
+              id="smAboutProblemTitle"
+            >
+              Most platforms were built for one kind of deal.
+              <span>Real life isn&rsquo;t.</span>
+            </h2>
+
+            <p class="sm-about-problem-text mb-0">
+              People don&rsquo;t only buy or sell. They also upgrade, swap and
+              look for new value in what they already own. Solve Monkey brings
+              all of it together in one place.
+            </p>
+          </div>
+          <!-- Left column: main content end-->
+
+          <!-- Middle + right columns start.
+           One CSS grid holds both lists, so card N in "usual way" and card N in "Solve Monkey way"
+           always share the same row and the same height (no fixed heights, no JS).
+           Mobile: one column (usual way first, then Solve Monkey way). md and up: two columns. -->
+          <div class="col-lg-7">
+            <div class="sm-about-problem-grid">
+              <!-- Column heading: The usual way -->
+              <h3 class="sm-about-problem-label mb-0">The usual way</h3>
+              <!-- Cards: The usual way -->
+              <div class="sm-about-problem-card sm-about-problem-card--old">
+                <p class="mb-0">
+                  Most platforms only let you buy or sell for cash.
+                </p>
+              </div>
+              <div class="sm-about-problem-card sm-about-problem-card--old">
+                <p class="mb-0">
+                  Useful things sit idle because selling feels like a hassle.
+                </p>
+              </div>
+              <div class="sm-about-problem-card sm-about-problem-card--old">
+                <p class="mb-0">
+                  Buying, selling and swapping are scattered across places.
+                </p>
+              </div>
+
+              <!-- Column heading: The Solve Monkey way -->
+              <h3 class="sm-about-problem-label mb-0">The Solve Monkey way</h3>
+              <!-- Cards: The Solve Monkey way -->
+              <div class="sm-about-problem-card sm-about-problem-card--new">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <p class="mb-0">Sell, buy or offer a straight swap.</p>
+              </div>
+              <div class="sm-about-problem-card sm-about-problem-card--new">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <p class="mb-0">
+                  List it once and let the right person find it.
+                </p>
+              </div>
+              <div class="sm-about-problem-card sm-about-problem-card--new">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i>
+                <p class="mb-0">
+                  One platform, across categories you use every day.
+                </p>
+              </div>
+            </div>
+          </div>
+          <!-- Middle + right columns end-->
+        </div>
+      </div>
+    </section>
+    <!-- About: Problem We Solve end-->
+
+    <!-- About: What Makes Us Different start-->
+    <!-- <section class="sm-about-diff" aria-labelledby="smAboutDiffTitle">
+  <div class="container">
+
+    <div class="sm-about-diff-head mb-4 mb-lg-5">
+      <span class="sm-about-diff-eyebrow d-flex align-items-center gap-2 mb-3">What makes us different</span>
+      <h2 class="sm-about-diff-title fw-bold mb-3" id="smAboutDiffTitle">Classifieds were built for one kind of deal. <span>Life isn&rsquo;t.</span></h2>
+      <p class="sm-about-diff-lead mb-0">From everyday essentials to electronics, furniture, and vehicles&mdash;SolveMonkey gives you the freedom to choose how every item moves next.</p>
+    </div>
+
+    <div class="row g-3 g-lg-4 justify-content-center">
+
+      <div class="col-md-6 col-lg-4">
+        <article class="sm-about-diff-card h-100">
+          <span class="sm-about-diff-icon" aria-hidden="true"><i class="bi bi-bag-check"></i></span>
+          <h3 class="sm-about-diff-card-title">Buy Smarter</h3>
+          <p class="sm-about-diff-card-text mb-0">Discover useful, pre-owned products across multiple categories and find exactly what you need without overpaying.</p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="sm-about-diff-card h-100">
+          <span class="sm-about-diff-icon" aria-hidden="true"><i class="bi bi-tag"></i></span>
+          <h3 class="sm-about-diff-card-title">Sell Simply</h3>
+          <p class="sm-about-diff-card-text mb-0">Create clear listings in just a few steps, reach genuine buyers nearby, and give unused items a second life.</p>
+        </article>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <article class="sm-about-diff-card sm-about-diff-card--hl h-100">
+          <span class="sm-about-diff-badge">Core Advantage</span>
+          <span class="sm-about-diff-icon" aria-hidden="true"><i class="bi bi-arrow-left-right"></i></span>
+          <h3 class="sm-about-diff-card-title">Exchange Freely</h3>
+          <p class="sm-about-diff-card-text mb-0">Turn what you already have into what you actually need by swapping products directly with other users on the platform.</p>
+        </article>
+      </div>
+
+    </div>
+
+    <p class="sm-about-diff-tip d-flex align-items-center justify-content-center gap-2 text-center mt-4 mb-0"><i class="bi bi-shield-check" aria-hidden="true"></i><span><strong>Tip:</strong> meet in a safe, public place to complete every deal.</span></p>
+
+  </div>
+</section> -->
+    <!-- About: What Makes Us Different end-->
+
+    <!-- About: Core Values start-->
+    <section class="sm-about-values" aria-labelledby="smAboutValuesTitle">
+      <div class="container">
+        <!-- Header: eyebrow with line, heading, paragraph below start-->
+        <div class="sm-about-values-head mb-4 mb-lg-5">
+          <span
+            class="sm-about-values-eyebrow d-flex align-items-center gap-2 mb-3"
+            >Our core values</span
+          >
+          <h2
+            class="sm-about-values-title fw-semibold mb-3"
+            id="smAboutValuesTitle"
+          >
+            The principles behind every listing.
+          </h2>
+          <p class="sm-about-values-lead mb-0">
+            Every feature we build is guided by four practical commitments to
+            the people who use SolveMonkey.
+          </p>
+        </div>
+        <!-- Header end-->
+
+        <!-- Value cards: lg = 4 columns, sm/md = 2 columns, phones = 1 column; h-100 = equal height -->
+        <div class="row g-3 g-lg-4">
+          <!-- Value 1 start-->
+          <div class="col-sm-6 col-lg-3">
+            <article class="sm-about-values-card h-100">
+              <span class="sm-about-values-icon" aria-hidden="true"
+                ><i class="bi bi-lightning-charge"></i
+              ></span>
+              <h3 class="sm-about-values-card-title">Simplicity</h3>
+              <p class="sm-about-values-card-text mb-0">
+                A clean, straightforward marketplace experience without
+                confusing steps or clutter.
+              </p>
+            </article>
+          </div>
+          <!-- Value 1 end-->
+
+          <!-- Value 2 start-->
+          <div class="col-sm-6 col-lg-3">
+            <article class="sm-about-values-card h-100">
+              <span class="sm-about-values-icon" aria-hidden="true"
+                ><i class="bi bi-sliders"></i
+              ></span>
+              <h3 class="sm-about-values-card-title">Freedom of Choice</h3>
+              <p class="sm-about-values-card-text mb-0">
+                Deal the way that suits your situation best&mdash;buy, sell, or
+                exchange on one platform.
+              </p>
+            </article>
+          </div>
+          <!-- Value 2 end-->
+
+          <!-- Value 3 start-->
+          <div class="col-sm-6 col-lg-3">
+            <article class="sm-about-values-card h-100">
+              <span class="sm-about-values-icon" aria-hidden="true"
+                ><i class="bi bi-people"></i
+              ></span>
+              <h3 class="sm-about-values-card-title">People First</h3>
+              <p class="sm-about-values-card-text mb-0">
+                Designed around real people, everyday needs, and transparent
+                user-to-user connections.
+              </p>
+            </article>
+          </div>
+          <!-- Value 3 end-->
+
+          <!-- Value 4 start-->
+          <div class="col-sm-6 col-lg-3">
+            <article class="sm-about-values-card h-100">
+              <span class="sm-about-values-icon" aria-hidden="true"
+                ><i class="bi bi-recycle"></i
+              ></span>
+              <h3 class="sm-about-values-card-title">Reuse Over Waste</h3>
+              <p class="sm-about-values-card-text mb-0">
+                Give useful products a longer life and help great items reach
+                people who need them.
+              </p>
+            </article>
+          </div>
+          <!-- Value 4 end-->
+        </div>
+      </div>
+    </section>
+    <!-- About: Core Values end-->
+
+    <!-- About: Our Commitment start-->
+    <section class="sm-about-commit" aria-labelledby="smAboutCommitTitle">
+      <div class="container">
+        <!-- Header (centered) start-->
+        <div class="sm-about-commit-head text-center mx-auto mb-4 mb-lg-5">
+          <span
+            class="sm-about-commit-eyebrow d-inline-flex align-items-center gap-2 mb-3"
+            >Our commitment to you</span
+          >
+          <h2
+            class="sm-about-commit-title fw-semibold mb-3"
+            id="smAboutCommitTitle"
+          >
+            What you can count on with SolveMonkey.
+          </h2>
+          <p class="sm-about-commit-lead mb-0">
+            We are a community of people helping each other find the right
+            products and services. Here is what we offer to support that.
+          </p>
+        </div>
+        <!-- Header end-->
+
+        <!-- Accordion grid: lg = 3 columns, md = 2 columns, mobile = 1 column.
+         data-bs-parent keeps one card open at a time; align-items-start lets an open card grow without stretching its neighbours. -->
+        <div class="accordion sm-about-commit-acc" id="smAboutCommitAcc">
+          <div class="row g-3 align-items-start">
+            <!-- Item 1 (open by default) start-->
+            <div class="col-md-6 col-lg-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#smCommit1"
+                    aria-expanded="true"
+                    aria-controls="smCommit1"
+                  >
+                    <span class="sm-about-commit-icon" aria-hidden="true"
+                      ><i class="bi bi-rocket-takeoff"></i
+                    ></span>
+                    <span class="sm-about-commit-name"
+                      >Simple to Start &amp; Navigate</span
+                    >
+                    <i
+                      class="bi bi-chevron-down sm-about-commit-chev"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </h3>
+                <div
+                  id="smCommit1"
+                  class="accordion-collapse collapse show"
+                  data-bs-parent="#smAboutCommitAcc"
+                >
+                  <div class="accordion-body">
+                    Whether you&rsquo;re posting an ad for the first time or
+                    browsing categories for a specific item, creating a listing
+                    or exploring products takes just a few straightforward
+                    steps.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Item 1 end-->
+
+            <!-- Item 2 start-->
+            <div class="col-md-6 col-lg-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#smCommit2"
+                    aria-expanded="false"
+                    aria-controls="smCommit2"
+                  >
+                    <span class="sm-about-commit-icon" aria-hidden="true"
+                      ><i class="bi bi-card-checklist"></i
+                    ></span>
+                    <span class="sm-about-commit-name"
+                      >Clear, Structured Listings</span
+                    >
+                    <i
+                      class="bi bi-chevron-down sm-about-commit-chev"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </h3>
+                <div
+                  id="smCommit2"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#smAboutCommitAcc"
+                >
+                  <div class="accordion-body">
+                    Every ad follows a clear format with photos, price,
+                    condition and location, so you can compare items quickly and
+                    decide with confidence.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Item 2 end-->
+
+            <!-- Item 3 start-->
+            <div class="col-md-6 col-lg-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#smCommit3"
+                    aria-expanded="false"
+                    aria-controls="smCommit3"
+                  >
+                    <span class="sm-about-commit-icon" aria-hidden="true"
+                      ><i class="bi bi-grid-3x3-gap"></i
+                    ></span>
+                    <span class="sm-about-commit-name"
+                      >Wide Everyday Selection</span
+                    >
+                    <i
+                      class="bi bi-chevron-down sm-about-commit-chev"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </h3>
+                <div
+                  id="smCommit3"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#smAboutCommitAcc"
+                >
+                  <div class="accordion-body">
+                    From phones and bikes to cars and properties, find the
+                    things people actually use every day, all in one
+                    marketplace.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Item 3 end-->
+
+            <!-- Item 4 start-->
+            <div class="col-md-6 col-lg-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#smCommit4"
+                    aria-expanded="false"
+                    aria-controls="smCommit4"
+                  >
+                    <span class="sm-about-commit-icon" aria-hidden="true"
+                      ><i class="bi bi-arrow-left-right"></i
+                    ></span>
+                    <span class="sm-about-commit-name"
+                      >Direct User-to-User Flexibility</span
+                    >
+                    <i
+                      class="bi bi-chevron-down sm-about-commit-chev"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </h3>
+                <div
+                  id="smCommit4"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#smAboutCommitAcc"
+                >
+                  <div class="accordion-body">
+                    Connect directly with other users and agree on the deal that
+                    suits you, whether that is a sale, a purchase or a straight
+                    swap.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Item 4 end-->
+
+            <!-- Item 5 start-->
+            <div class="col-md-6 col-lg-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#smCommit5"
+                    aria-expanded="false"
+                    aria-controls="smCommit5"
+                  >
+                    <span class="sm-about-commit-icon" aria-hidden="true"
+                      ><i class="bi bi-shield-check"></i
+                    ></span>
+                    <span class="sm-about-commit-name"
+                      >Safer Deal Practices</span
+                    >
+                    <i
+                      class="bi bi-chevron-down sm-about-commit-chev"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </h3>
+                <div
+                  id="smCommit5"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#smAboutCommitAcc"
+                >
+                  <div class="accordion-body">
+                    Clear listing details and direct chat help you decide with
+                    confidence. We also encourage meeting in a safe, public
+                    place to complete every deal.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Item 5 end-->
+
+            <!-- Item 6 start-->
+            <div class="col-md-6 col-lg-4">
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button
+                    class="accordion-button collapsed"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#smCommit6"
+                    aria-expanded="false"
+                    aria-controls="smCommit6"
+                  >
+                    <span class="sm-about-commit-icon" aria-hidden="true"
+                      ><i class="bi bi-headset"></i
+                    ></span>
+                    <span class="sm-about-commit-name"
+                      >Help When You Need It</span
+                    >
+                    <i
+                      class="bi bi-chevron-down sm-about-commit-chev"
+                      aria-hidden="true"
+                    ></i>
+                  </button>
+                </h3>
+                <div
+                  id="smCommit6"
+                  class="accordion-collapse collapse"
+                  data-bs-parent="#smAboutCommitAcc"
+                >
+                  <div class="accordion-body">
+                    Questions about a listing, your account or a deal? Reach the
+                    Solve Monkey team through the Contact page and we&rsquo;ll
+                    help you sort it out.
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Item 6 end-->
+          </div>
+        </div>
+        <!-- Accordion grid end-->
+      </div>
+    </section>
+    <!-- About: Our Commitment end-->
+
+    <!-- About: Post Your Ad CTA start-->
+    <section class="sm-about-cta" aria-labelledby="smAboutCtaTitle">
+      <div class="container">
+        <!-- Banner: dark gradient, rounded corners -->
+        <div class="sm-about-cta-box">
+          <div class="row align-items-center g-4">
+            <!-- Left: heading + subtitle start-->
+            <div class="col-lg-8">
+              <h2 class="sm-about-cta-title fw-bold mb-3" id="smAboutCtaTitle">
+                Got something you no longer use?
+                <span>Let it become something you need.</span>
+              </h2>
+              <p class="sm-about-cta-text mb-0">
+                Join the SolveMonkey marketplace to discover, buy, sell, and
+                exchange products effortlessly.
+              </p>
+            </div>
+            <!-- Left end-->
+
+            <!-- Right: CTA buttons start (stacked full-width on phones, side by side from sm, right-aligned on lg) -->
+            <div class="col-lg-4">
+              <div class="d-grid gap-3 d-sm-flex justify-content-lg-end">
+                <a
+                  href="https://solvemonkey.com/post-ad"
+                  class="btn sm-about-cta-btn sm-about-cta-btn--primary"
+                  >Post Your Ad
+                  <i class="bi bi-arrow-right ms-2" aria-hidden="true"></i
+                ></a>
+                <a
+                  href="#"
+                  class="btn sm-about-cta-btn sm-about-cta-btn--outline"
+                  >Explore Listings</a
+                >
+              </div>
+            </div>
+            <!-- Right end-->
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- About: Post Your Ad CTA end-->
+
+    <!-- Footer start-->
+    <footer class="sm-footer">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Footer top start-->
+        <div class="row g-4 g-xl-5 py-5">
+          <!-- Brand + contact start-->
+          <div class="col-12 col-lg-3 col-md-3">
+            <!-- Logo wrapper: fixed box, any logo size fits. Use the light-text logo version for dark background -->
+            <a
+              href="https://solvemonkey.com/"
+              class="sm-footer-logo d-inline-block mb-4"
+            >
+              <img src="solve-logo.png" alt="Solve Monkey" />
+            </a>
+            <ul class="list-unstyled mb-0 sm-footer-contact">
+              <li>
+                <span class="sm-footer-ico"><i class="bi bi-geo-alt"></i></span>
+                <span>747-C, Ghatgate Jaipur 302003 (Raj) India</span>
+              </li>
+              <li>
+                <span class="sm-footer-ico"
+                  ><i class="bi bi-telephone"></i
+                ></span>
+                <a href="tel:+917742224765">+91 7742224765</a>
+              </li>
+              <li>
+                <span class="sm-footer-ico"
+                  ><i class="bi bi-envelope"></i
+                ></span>
+                <a href="mailto:solvemonkey@gmail.com">solvemonkey@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Brand + contact end-->
+
+          <!-- Categories links start (loop from backend categories) -->
+          <div class="col-6 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Categories</h3>
+            <ul class="list-unstyled mb-0 sm-footer-links">
+              <li>
+                <a href="https://solvemonkey.com/product-category/mobiles"
+                  >Mobiles</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/product-category/bikes"
+                  >Bikes</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/product-category/cars">Cars</a>
+              </li>
+              <li>
+                <a
+                  href="https://solvemonkey.com/product-category/computers-laptops"
+                  >Computers &amp; Laptops</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Categories links end-->
+
+          <!-- Help & support links start (set hrefs to your existing pages) -->
+          <div class="col-6 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Help &amp; support</h3>
+            <ul class="list-unstyled mb-0 sm-footer-links">
+              <li><a href="https://solvemonkey.com/contact">Contact</a></li>
+              <li><a href="https://solvemonkey.com/faq">FAQ</a></li>
+              <li>
+                <a href="https://solvemonkey.com/terms-and-conditions"
+                  >Terms and Conditions</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/privacy-policy"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/listing-policy"
+                  >Listing Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Help & support links end-->
+
+          <!-- Newsletter start-->
+          <div class="col-12 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Newsletter</h3>
+            <p class="sm-footer-text">
+              Be the first one to know news, offers and events weekly in your.
+              Unsubscribe whenever you like with one click.
+            </p>
+
+            <!-- Keep your existing newsletter form action / field names here -->
+            <form class="sm-news-form" action="#" method="post">
+              <label for="smNewsEmail" class="visually-hidden"
+                >Email address</label
+              >
+              <input
+                type="email"
+                id="smNewsEmail"
+                name="email"
+                class="form-control"
+                placeholder="Your Email Address"
+                required
+              />
+              <button type="submit" class="btn btn-sm-primary">Submit</button>
+            </form>
+
+            <!-- Social icons -->
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="sm-social" aria-label="Facebook"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="#" class="sm-social" aria-label="YouTube"
+                ><i class="bi bi-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Newsletter end-->
+        </div>
+        <!-- Footer top end-->
+
+        <!-- Footer bottom start-->
+        <div class="sm-footer-bottom text-center">
+          <p class="mb-0">
+            Copyright &copy; Solve Monkey 2026.
+            <a href="#">Softhunters Technology</a>
+          </p>
+        </div>
+        <!-- Footer bottom end-->
+      </div>
+
+      <!-- Back to top (pure CSS smooth scroll, no JS) -->
+      <a href="#" class="sm-top" aria-label="Back to top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </footer>
+    <!-- Footer end-->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+      /* ===== About page: Our Story timeline start =====
+   Scroll-linked progress line + dot activation (reverses when scrolling up). */
+      (function () {
+        var tl = document.getElementById("smAboutTl");
+        if (!tl) return;
+
+        var track = tl.querySelector(".sm-about-tl-track");
+        var list = tl.querySelector(".sm-about-tl");
+        var items = Array.prototype.slice.call(
+          tl.querySelectorAll(".sm-about-tl-item"),
+        );
+
+        // Reduced motion: show the finished state, no scroll listener
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          items.forEach(function (it) {
+            it.classList.add("is-active");
+          });
+          return;
+        }
+
+        list.classList.add("sm-about-tl--js"); // enables the "upcoming = light" styles
+
+        function update() {
+          var trigger = window.innerHeight * 0.6; // line that "fills" the timeline
+          var r = track.getBoundingClientRect();
+          var p = Math.min(1, Math.max(0, (trigger - r.top) / r.height));
+          tl.style.setProperty("--p", p * 100 + "%"); // CSS reads this for the progress height
+          items.forEach(function (it) {
+            var d = it.firstElementChild.getBoundingClientRect(); // the dot
+            it.classList.toggle("is-active", d.top + d.height / 2 < trigger);
+          });
+        }
+
+        window.addEventListener("scroll", update, { passive: true });
+        window.addEventListener("resize", update);
+        update();
+      })();
+      /* ===== About page: Our Story timeline end ===== */
+    </script>
+  </body>
+</html>

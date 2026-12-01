@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us | Solve Monkey</title>
+    <meta
+      name="description"
+      content="Get in touch with the Solve Monkey team. Share a few details and we'll get back to you."
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="contact.css" />
+  </head>
+  <body>
+    <!-- Navbar start-->
+    <header class="fixed-top">
+      <nav
+        class="navbar navbar-expand-lg sm-navbar"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-lg-4 px-xl-5">
+          <!-- Brand logo start-->
+          <a class="navbar-brand me-lg-4" href="index.html">
+            <span class="d-block sm-logo-wrap">
+              <img src="solve-logo.png" alt="Solve Monkey" />
+            </span>
+          </a>
+          <!-- Brand logo end-->
+
+          <!-- Mobile toggler -->
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#smNavbar"
+            aria-controls="smNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="bi bi-list fs-2"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="smNavbar">
+            <!-- Menu links start-->
+            <ul class="navbar-nav align-items-lg-center gap-lg-4 me-lg-4">
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="#">All Ads</a>
+              </li>
+
+              <!-- Categories mega dropdown start (data-bs-auto-close="outside" keeps it open while switching tabs) -->
+              <li class="nav-item dropdown sm-dropdown">
+                <a
+                  class="nav-link sm-link dropdown-toggle active"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                >
+                  Categories <i class="bi bi-chevron-down ms-1"></i>
+                </a>
+
+                <div class="dropdown-menu sm-mega">
+                  <div class="row g-2">
+                    <!-- Left: main categories (Bootstrap vertical pills, no custom JS) -->
+                    <div class="col-lg-5 border-lg-end">
+                      <div
+                        class="nav flex-column nav-pills sm-cat-pills"
+                        role="tablist"
+                        aria-orientation="vertical"
+                      >
+                        <button
+                          class="nav-link active"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-mobiles"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-phone cat-icon"></i> Mobiles
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-bikes"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-bicycle cat-icon"></i> Bikes
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-cars"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-car-front cat-icon"></i> Cars
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-properties"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-house-door cat-icon"></i> Properties
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Right: sub categories (loop these from backend categories) -->
+                    <div class="col-lg-7">
+                      <div class="tab-content ps-lg-2">
+                        <div
+                          class="tab-pane fade show active"
+                          id="cat-mobiles"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/mobiles"
+                            >View all Mobiles</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/mobiles/mobile-phones"
+                            >Mobile Phones</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-bikes"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/bikes"
+                            >View all Bikes</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/motorcycles"
+                            >Motorcycles</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/scooters"
+                            >Scooters</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/bicycles"
+                            >Bicycles</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-cars"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/cars"
+                            >View all Cars</a
+                          >
+                          <!-- <a class="sm-sub-link" href="https://solvemonkey.com/product-category/cars/cars">Cars</a> -->
+                          <a class="sm-sub-link" href="./carcategory.html"
+                            >Cars</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-properties"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/properties"
+                            >View all Properties</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/houses-apartments"
+                            >Houses &amp; Apartments</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/lands-plots"
+                            >Lands &amp; Plots</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/shops-offices"
+                            >Shops &amp; Offices</a
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <!-- Categories mega dropdown end-->
+
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="aboutus.html">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="contactus.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="#">Company Offer</a>
+              </li>
+            </ul>
+            <!-- Menu links end-->
+
+            <!-- Actions (messages + login) start-->
+            <div
+              class="d-flex align-items-center gap-3 ms-lg-auto my-3 my-lg-0"
+            >
+              <!-- Messages: replace 0 with backend unread count -->
+              <a
+                class="sm-icon-btn"
+                href="https://solvemonkey.com/message"
+                aria-label="Messages"
+              >
+                <i class="bi bi-envelope"></i><span class="sm-badge">0</span>
+              </a>
+              <span class="vr d-none d-lg-block"></span>
+              <!-- Login: keep your existing login modal trigger/attributes here -->
+              <a
+                class="btn btn-sm-outline d-inline-flex align-items-center gap-2"
+                href="#"
+              >
+                <i class="bi bi-person"></i> Login
+              </a>
+            </div>
+            <!-- Actions (messages + login) end-->
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- Navbar end-->
+
+    <!-- Contact: Hero start-->
+    <section class="sm-contact-hero" aria-labelledby="smContactHeroTitle">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <div class="row align-items-center g-4">
+          <!-- Left: badge + heading + text start-->
+          <div class="col-lg-8">
+            <!-- Status badge: green dot + label -->
+            <span
+              class="sm-contact-pill d-inline-flex align-items-center gap-2 mb-3"
+              ><span class="sm-contact-dot" aria-hidden="true"></span
+              >SolveMonkey Support &amp; Inquiries</span
+            >
+
+            <h1
+              class="sm-contact-hero-title fw-bold mb-3"
+              id="smContactHeroTitle"
+            >
+              How can we help you <span>today?</span>
+            </h1>
+
+            <p class="sm-contact-hero-text mb-0">
+              Whether you need help with an active listing, account
+              verification, safety reporting, or business partnerships, route
+              your message directly to the right team.
+            </p>
+          </div>
+          <!-- Left end-->
+
+          <!-- Right: CTA start (full width on phones, right-aligned on desktop) -->
+          <div class="col-lg-4">
+            <div class="d-grid d-sm-flex justify-content-lg-end">
+              <a
+                href="https://solvemonkey.com/post-ad"
+                class="btn sm-contact-btn"
+                ><i class="bi bi-plus-circle me-2" aria-hidden="true"></i>Post
+                Your Ad</a
+              >
+            </div>
+          </div>
+          <!-- Right end-->
+        </div>
+      </div>
+    </section>
+    <!-- Contact: Hero end-->
+
+    <!-- Contact start-->
+    <section class="sm-contact" aria-labelledby="smContactTitle">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Page heading (small, same style as the other inner pages; delete this block if not needed) -->
+        <!-- <div class="mb-4">
+      <span class="sm-contact-label d-block mb-1">Contact Us</span>
+      <h1 class="sm-contact-title mb-2" id="smContactTitle">Connect with us today!</h1>
+      <p class="sm-contact-sub mb-0">Want to list a product or service, or have a question? Our team is happy to help.</p>
+    </div> -->
+
+        <!-- ===== Row 1: form (left) + contact information (right).
+         Both columns stretch to the tallest one (Bootstrap row + h-100), so the heights always match. ===== -->
+        <div class="row g-3 g-lg-4 mb-3 mb-lg-4">
+          <!-- Contact form -->
+          <div class="col-lg-8">
+            <div class="card sm-contact-card h-100">
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <div class="d-flex align-items-center gap-3 mb-3">
+                  <span
+                    class="sm-contact-form-ico flex-shrink-0"
+                    aria-hidden="true"
+                    ><i class="bi bi-chat-dots"></i
+                  ></span>
+                  <div>
+                    <h2 class="sm-contact-h mb-0">Tell us what you need</h2>
+                    <p class="sm-contact-muted mb-0">
+                      Share a few details and we&rsquo;ll get back to you.
+                    </p>
+                  </div>
+                </div>
+
+                <!-- The backend handles the submission (action, method and field names are placeholders) -->
+                <form
+                  class="sm-contact-form d-flex flex-column flex-grow-1"
+                  action="#"
+                  method="post"
+                >
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label for="smContactName" class="form-label"
+                        >Full Name
+                        <span class="sm-contact-req" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <input
+                        type="text"
+                        class="form-control"
+                        id="smContactName"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="smContactPhone" class="form-label"
+                        >Phone Number
+                        <span class="sm-contact-req" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <input
+                        type="tel"
+                        class="form-control"
+                        id="smContactPhone"
+                        name="phone"
+                        placeholder="+91 98XXX XXXXX"
+                        autocomplete="tel"
+                        required
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="smContactEmail" class="form-label"
+                        >Email Address</label
+                      >
+                      <input
+                        type="email"
+                        class="form-control"
+                        id="smContactEmail"
+                        name="email"
+                        placeholder="Enter your email address"
+                        autocomplete="email"
+                      />
+                    </div>
+                    <div class="col-md-6">
+                      <label for="smContactSubject" class="form-label"
+                        >Subject
+                        <span class="sm-contact-req" aria-hidden="true"
+                          >*</span
+                        ></label
+                      >
+                      <select
+                        class="form-select"
+                        id="smContactSubject"
+                        name="subject"
+                        required
+                      >
+                        <option value="" selected disabled>
+                          Select a topic
+                        </option>
+                        <option>General enquiry</option>
+                        <option>List a product or service</option>
+                        <option>Exchange help</option>
+                        <option>Account or login issue</option>
+                        <option>Report a problem</option>
+                        <option>Other</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <!-- The message box grows to fill any extra height, so the card always matches the information card -->
+                  <div class="d-flex flex-column flex-grow-1 mt-3">
+                    <label for="smContactMessage" class="form-label"
+                      >Message
+                      <span class="sm-contact-req" aria-hidden="true"
+                        >*</span
+                      ></label
+                    >
+                    <textarea
+                      class="form-control flex-grow-1"
+                      id="smContactMessage"
+                      name="message"
+                      rows="4"
+                      maxlength="500"
+                      placeholder="Write your message here..."
+                      required
+                    ></textarea>
+                    <div class="sm-contact-count text-end mt-1">
+                      Maximum 500 characters
+                    </div>
+                  </div>
+
+                  <div
+                    class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mt-3"
+                  >
+                    <p class="sm-contact-privacy mb-0">
+                      <i class="bi bi-shield-check" aria-hidden="true"></i> Your
+                      details stay private and are never shared with third
+                      parties.
+                      <a href="https://solvemonkey.com/privacy-policy"
+                        >Privacy Policy</a
+                      >
+                    </p>
+                    <div class="d-grid d-sm-block flex-shrink-0">
+                      <button
+                        type="submit"
+                        class="btn btn-sm-primary sm-contact-send"
+                      >
+                        <i class="bi bi-send me-2" aria-hidden="true"></i>Send
+                        Message
+                      </button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <!-- Contact information (dark card) -->
+          <div class="col-lg-4">
+            <div class="card sm-contact-info h-100">
+              <div class="card-body d-flex flex-column p-3 p-md-4">
+                <span class="sm-contact-info-label mb-2"
+                  >Contact Information</span
+                >
+                <h2 class="sm-contact-info-title mb-3">Solve Monkey HQ</h2>
+
+                <ul class="sm-contact-info-list list-unstyled mb-3">
+                  <li>
+                    <span class="sm-contact-info-ico" aria-hidden="true"
+                      ><i class="bi bi-geo-alt-fill"></i
+                    ></span>
+                    <div>
+                      <span>Address</span
+                      ><strong
+                        >747-C, Ghatgate, Jaipur 302003, Rajasthan,
+                        India</strong
+                      >
+                    </div>
+                  </li>
+                  <li>
+                    <span class="sm-contact-info-ico" aria-hidden="true"
+                      ><i class="bi bi-telephone-fill"></i
+                    ></span>
+                    <div>
+                      <span>Phone</span
+                      ><strong
+                        ><a href="tel:+917742224765">+91 7742224765</a></strong
+                      >
+                    </div>
+                  </li>
+                  <li>
+                    <span class="sm-contact-info-ico" aria-hidden="true"
+                      ><i class="bi bi-envelope-fill"></i
+                    ></span>
+                    <div>
+                      <span>Email</span
+                      ><strong
+                        ><a href="mailto:solvemonkey@gmail.com"
+                          >solvemonkey@gmail.com</a
+                        ></strong
+                      >
+                    </div>
+                  </li>
+                  <li>
+                    <span class="sm-contact-info-ico" aria-hidden="true"
+                      ><i class="bi bi-clock-fill"></i
+                    ></span>
+                    <div>
+                      <span>Availability</span
+                      ><strong>Contact us for availability</strong>
+                    </div>
+                  </li>
+                </ul>
+
+                <!-- Social links pinned to the bottom of the card. Replace the # with your real profile URLs -->
+                <div class="mt-auto">
+                  <p class="sm-contact-info-follow mb-2">Follow us</p>
+                  <div class="d-flex flex-wrap gap-2">
+                    <a href="#" class="sm-contact-social" aria-label="Instagram"
+                      ><i class="bi bi-instagram"></i
+                    ></a>
+                    <a href="#" class="sm-contact-social" aria-label="Facebook"
+                      ><i class="bi bi-facebook"></i
+                    ></a>
+                    <a
+                      href="#"
+                      class="sm-contact-social"
+                      aria-label="X (Twitter)"
+                      ><i class="bi bi-twitter-x"></i
+                    ></a>
+                    <a href="#" class="sm-contact-social" aria-label="LinkedIn"
+                      ><i class="bi bi-linkedin"></i
+                    ></a>
+                    <a href="#" class="sm-contact-social" aria-label="YouTube"
+                      ><i class="bi bi-youtube"></i
+                    ></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Row 2: map (left) + "Prefer talking instead?" (right). Same equal-height behaviour. ===== -->
+        <div class="row g-3 g-lg-4">
+          <!-- Map card: the map fills whatever height the row gets (no fixed height, only a minimum) -->
+          <div class="col-lg-7">
+            <div class="card sm-contact-card sm-contact-map h-100">
+              <iframe
+                class="sm-contact-map-frame"
+                title="Solve Monkey location on Google Maps"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                src="https://www.google.com/maps?q=Ghatgate%2C+Jaipur+302003&amp;output=embed"
+              ></iframe>
+              <a
+                class="sm-contact-map-pill"
+                href="https://www.google.com/maps/search/?api=1&amp;query=Ghatgate+Jaipur+302003"
+                target="_blank"
+                rel="noopener"
+              >
+                <i class="bi bi-geo-alt-fill" aria-hidden="true"></i
+                ><span
+                  ><strong>Ghatgate, Jaipur 302003</strong
+                  ><small>Get directions</small></span
+                >
+              </a>
+            </div>
+          </div>
+
+          <!-- Prefer talking instead? (no phone number shown on the buttons) -->
+          <div class="col-lg-5">
+            <div class="card sm-contact-talk h-100">
+              <div
+                class="card-body d-flex flex-column justify-content-center p-3 p-md-4"
+              >
+                <span class="sm-contact-talk-ico mb-3" aria-hidden="true"
+                  ><i class="bi bi-telephone"></i
+                ></span>
+                <h2 class="sm-contact-h mb-1">Prefer talking instead?</h2>
+                <p class="sm-contact-muted mb-4">
+                  Reach out to our team directly for your questions and
+                  enquiries.
+                </p>
+                <div class="d-grid gap-2 d-sm-flex gap-sm-3">
+                  <a
+                    href="tel:+917742224765"
+                    class="btn btn-sm-primary sm-contact-cta"
+                    ><i class="bi bi-telephone-fill me-2" aria-hidden="true"></i
+                    >Call Now</a
+                  >
+                  <a
+                    href="https://wa.me/917742224765"
+                    class="btn btn-sm-outline sm-contact-cta sm-contact-cta--wa"
+                    target="_blank"
+                    rel="noopener"
+                    ><i class="bi bi-whatsapp me-2" aria-hidden="true"></i
+                    >WhatsApp Us</a
+                  >
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Contact end-->
+
+    <!-- Footer start-->
+    <footer class="sm-footer">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Footer top start-->
+        <div class="row g-4 g-xl-5 py-5">
+          <!-- Brand + contact start-->
+          <div class="col-12 col-lg-3 col-md-3">
+            <!-- Logo wrapper: fixed box, any logo size fits. Use the light-text logo version for dark background -->
+            <a
+              href="https://solvemonkey.com/"
+              class="sm-footer-logo d-inline-block mb-4"
+            >
+              <img src="solve-logo.png" alt="Solve Monkey" />
+            </a>
+            <ul class="list-unstyled mb-0 sm-footer-contact">
+              <li>
+                <span class="sm-footer-ico"><i class="bi bi-geo-alt"></i></span>
+                <span>747-C, Ghatgate Jaipur 302003 (Raj) India</span>
+              </li>
+              <li>
+                <span class="sm-footer-ico"
+                  ><i class="bi bi-telephone"></i
+                ></span>
+                <a href="tel:+917742224765">+91 7742224765</a>
+              </li>
+              <li>
+                <span class="sm-footer-ico"
+                  ><i class="bi bi-envelope"></i
+                ></span>
+                <a href="mailto:solvemonkey@gmail.com">solvemonkey@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Brand + contact end-->
+
+          <!-- Categories links start (loop from backend categories) -->
+          <div class="col-6 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Categories</h3>
+            <ul class="list-unstyled mb-0 sm-footer-links">
+              <li>
+                <a href="https://solvemonkey.com/product-category/mobiles"
+                  >Mobiles</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/product-category/bikes"
+                  >Bikes</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/product-category/cars">Cars</a>
+              </li>
+              <li>
+                <a
+                  href="https://solvemonkey.com/product-category/computers-laptops"
+                  >Computers &amp; Laptops</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Categories links end-->
+
+          <!-- Help & support links start (set hrefs to your existing pages) -->
+          <div class="col-6 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Help &amp; support</h3>
+            <ul class="list-unstyled mb-0 sm-footer-links">
+              <li><a href="https://solvemonkey.com/contact">Contact</a></li>
+              <li><a href="https://solvemonkey.com/faq">FAQ</a></li>
+              <li>
+                <a href="https://solvemonkey.com/terms-and-conditions"
+                  >Terms and Conditions</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/privacy-policy"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/listing-policy"
+                  >Listing Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Help & support links end-->
+
+          <!-- Newsletter start-->
+          <div class="col-12 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Newsletter</h3>
+            <p class="sm-footer-text">
+              Be the first one to know news, offers and events weekly in your.
+              Unsubscribe whenever you like with one click.
+            </p>
+
+            <!-- Keep your existing newsletter form action / field names here -->
+            <form class="sm-news-form" action="#" method="post">
+              <label for="smNewsEmail" class="visually-hidden"
+                >Email address</label
+              >
+              <input
+                type="email"
+                id="smNewsEmail"
+                name="email"
+                class="form-control"
+                placeholder="Your Email Address"
+                required
+              />
+              <button type="submit" class="btn btn-sm-primary">Submit</button>
+            </form>
+
+            <!-- Social icons -->
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="sm-social" aria-label="Facebook"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="#" class="sm-social" aria-label="YouTube"
+                ><i class="bi bi-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Newsletter end-->
+        </div>
+        <!-- Footer top end-->
+
+        <!-- Footer bottom start-->
+        <div class="sm-footer-bottom text-center">
+          <p class="mb-0">
+            Copyright &copy; Solve Monkey 2026.
+            <a href="#">Softhunters Technology</a>
+          </p>
+        </div>
+        <!-- Footer bottom end-->
+      </div>
+
+      <!-- Back to top (pure CSS smooth scroll, no JS) -->
+      <a href="#" class="sm-top" aria-label="Back to top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </footer>
+    <!-- Footer end-->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

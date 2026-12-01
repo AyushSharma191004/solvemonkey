@@ -1,0 +1,122 @@
+/* ===== Contact page: Hero start (contactus.css; uses global :root variables from style.css; all classes use the sm-contact- prefix) ===== */
+.sm-contact-hero {
+  --sm-contact-green: #22C55E;                                                  /* scoped: status dot only */
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: 6rem 0 2.5rem;                                                       /* top space clears the fixed navbar */
+  /* Same warm background recipe as the home hero and the About hero, so every page feels like one website */
+  background-color: var(--bg-light-two);
+  background-image:
+    radial-gradient(circle at 10% 12%, color-mix(in srgb, var(--secondary-color) 26%, transparent) 0%, transparent 45%),
+    radial-gradient(circle at 32% 48%, color-mix(in srgb, var(--secondary-color) 25%, transparent) 0%, color-mix(in srgb, var(--secondary-color) 8%, transparent) 40%, transparent 68%),
+    radial-gradient(ellipse at 88% 50%, color-mix(in srgb, var(--main-color-three) 28%, transparent) 0%, transparent 55%),
+    radial-gradient(circle at 95% 90%, color-mix(in srgb, var(--secondary-color) 22%, transparent) 0%, transparent 40%),
+    linear-gradient(135deg, var(--bg-light-two) 0%, color-mix(in srgb, var(--bg-light-two) 40%, #fff) 45%, var(--bg-light-two) 100%);
+}
+@media (min-width: 992px) { .sm-contact-hero { padding: 7rem 0 3.5rem; } }
+
+/* Dotted corner patterns (top-left / top-right), same as the home hero. Decorative only, behind the content */
+.sm-contact-hero::before, .sm-contact-hero::after { content: ""; position: absolute; z-index: -1; pointer-events: none; opacity: .7; background-image: radial-gradient(color-mix(in srgb, var(--main-color-one) 33%, transparent) 1.5px, transparent 1.5px); background-size: 16px 16px; }
+.sm-contact-hero::before { top: 15px; left: 15px; width: 140px; height: 120px; }
+.sm-contact-hero::after  { top: 10px; right: 15px; width: 130px; height: 110px; }
+@media (max-width: 575.98px) { .sm-contact-hero::before, .sm-contact-hero::after { width: 80px; height: 70px; } }   /* smaller on phones so they never crowd the text */
+
+.sm-contact-hero > .container { position: relative; z-index: 1; }
+
+/* Status badge */
+.sm-contact-pill { padding: .45rem 1rem .45rem .8rem; border-radius: 50px; background: #fff; border: 1px solid #F1E7DE; font-family: var(--heading-font); font-size: .85rem; font-weight: 500; color: var(--heading-color); }
+.sm-contact-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--sm-contact-green); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sm-contact-green) 20%, transparent); }
+
+/* Heading + text */
+.sm-contact-hero-title { font-family: var(--heading-font); color: var(--bg-dark-two); line-height: 1.12; letter-spacing: -.02em; font-size: clamp(2rem, 1.2rem + 3vw, 3.25rem); }
+.sm-contact-hero-title span { color: var(--main-color-one); }
+.sm-contact-hero-text { max-width: 620px; font-size: clamp(.95rem, .9rem + .25vw, 1.1rem); line-height: 1.7; color: var(--paragraph-color); }
+
+/* CTA button (touch friendly) */
+.sm-contact-btn { min-height: 50px; padding: .65rem 1.6rem; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--main-color-one); border: 1px solid var(--main-color-one); color: #fff; font-family: var(--heading-font); font-weight: 600; font-size: 1rem; white-space: nowrap; transition: background-color .25s ease, border-color .25s ease; }
+.sm-contact-btn:hover, .sm-contact-btn:focus-visible { background: #e0561f; border-color: #e0561f; color: #fff; }
+.sm-contact-btn .bi { font-size: 1.15rem; }
+
+@media (prefers-reduced-motion: reduce) { .sm-contact-btn { transition: none; } }
+/* ===== Contact page: Hero end ===== */
+
+
+/* ===== Contact page start (append to style.css; global :root variables only)
+   Layout comes from Bootstrap (grid, card, form-control, form-select, buttons, utilities). No JavaScript.
+   Equal heights: each row stretches its two columns to the tallest one and the cards use h-100,
+   so nothing here sets a fixed height. ===== */
+.sm-contact {
+  --sm-contact-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff);   /* scoped, not :root */
+  background: var(--bg-light-one);
+  padding: 3.05rem 0 3rem;                                                          /* top space clears the fixed navbar */
+}
+/* @media (min-width: 992px) { .sm-contact { padding: 6.25rem 0 3.5rem; } } */
+
+/* Page heading */
+.sm-contact-label { font-size: .75rem; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--main-color-one); }
+.sm-contact-title { font-family: var(--heading-font); font-weight: 700; color: var(--bg-dark-two); font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.4rem); }
+.sm-contact-sub { max-width: 560px; font-size: .95rem; color: var(--paragraph-color); }
+
+/* Cards */
+.sm-contact-card { --bs-card-border-color: var(--sm-contact-line); --bs-card-border-radius: 16px; box-shadow: 0 6px 20px rgba(16, 24, 40, .06); }
+.sm-contact-h { font-family: var(--heading-font); font-weight: 700; font-size: 1.35rem; color: var(--bg-dark-two); }
+.sm-contact-muted { font-size: .88rem; color: var(--paragraph-color); }
+
+/* ---------- Form ---------- */
+.sm-contact-form-ico { width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; border-radius: 50%; background: color-mix(in srgb, var(--main-color-one) 12%, #fff); color: var(--main-color-one); font-size: 1.5rem; }
+.sm-contact-form .form-label { margin-bottom: .35rem; font-size: .85rem; font-weight: 600; color: var(--heading-color); }
+.sm-contact-req { color: #DC3545; }
+.sm-contact-form .form-control, .sm-contact-form .form-select { padding: .65rem .9rem; border-color: var(--sm-contact-line); border-radius: 10px; font-size: .92rem; color: var(--paragraph-color-four); }
+.sm-contact-form .form-control::placeholder { color: var(--paragraph-color); opacity: .7; }
+.sm-contact-form .form-control:focus, .sm-contact-form .form-select:focus { border-color: color-mix(in srgb, var(--main-color-one) 55%, #fff); box-shadow: 0 0 0 .2rem color-mix(in srgb, var(--main-color-one) 18%, transparent); }
+.sm-contact-form textarea.form-control { min-height: 110px; resize: vertical; }
+.sm-contact-count { font-size: .75rem; color: var(--paragraph-color); }
+.sm-contact-privacy { font-size: .8rem; line-height: 1.5; color: var(--paragraph-color); }
+.sm-contact-privacy .bi { color: var(--main-color-one); margin-right: .25rem; }
+.sm-contact-privacy a { color: var(--main-color-one); font-weight: 600; text-decoration: none; }
+.sm-contact-privacy a:hover { text-decoration: underline; }
+.sm-contact-send { padding: .75rem 1.75rem; border-radius: 11px; font-family: var(--heading-font); font-weight: 600; white-space: nowrap; }
+
+/* ---------- Contact information (dark card) ---------- */
+.sm-contact-info {
+  --bs-card-bg: var(--bg-dark-two); --bs-card-border-color: rgba(255, 255, 255, .08); --bs-card-border-radius: 16px; --bs-card-color: #fff;
+  background-image: radial-gradient(circle at 100% 0, color-mix(in srgb, var(--main-color-one) 20%, transparent) 0%, transparent 55%);
+  box-shadow: 0 6px 20px rgba(16, 24, 40, .12);
+}
+.sm-contact-info-label { display: flex; align-items: center; gap: .6rem; font-size: .7rem; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: var(--main-color-three); }
+.sm-contact-info-label::before { content: ""; width: 28px; height: 2px; background: var(--main-color-one); }
+.sm-contact-info-title { font-family: var(--heading-font); font-weight: 700; font-size: 1.5rem; color: #fff; }
+.sm-contact-info-list li { display: flex; align-items: flex-start; gap: .85rem; padding: .8rem 0; border-bottom: 1px solid rgba(255, 255, 255, .1); }
+.sm-contact-info-list li:first-child { padding-top: 0; }
+.sm-contact-info-list li:last-child { border-bottom: 0; }
+.sm-contact-info-ico { flex: 0 0 42px; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255, 255, 255, .07); color: var(--main-color-three); font-size: 1.05rem; }
+.sm-contact-info-list div { min-width: 0; }
+.sm-contact-info-list div span { display: block; font-size: .75rem; color: var(--paragraph-color-three); opacity: .8; }
+.sm-contact-info-list div strong { display: block; font-size: .92rem; font-weight: 600; line-height: 1.45; color: #fff; overflow-wrap: anywhere; }
+.sm-contact-info-list a { color: #fff; text-decoration: none; }
+.sm-contact-info-list a:hover, .sm-contact-info-list a:focus-visible { color: var(--main-color-three); }
+.sm-contact-info-follow { font-size: .85rem; font-weight: 600; color: #fff; }
+.sm-contact-social { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border-radius: 12px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); color: #fff; font-size: 1.05rem; text-decoration: none; transition: background .2s ease, transform .2s ease; }
+.sm-contact-social:hover, .sm-contact-social:focus-visible { background: var(--main-color-one); color: #fff; transform: translateY(-2px); }
+
+/* ---------- Map card: the iframe fills the card, so the card height is decided by the row, not by the map ---------- */
+.sm-contact-map { position: relative; overflow: hidden; min-height: 260px; }
+.sm-contact-map-frame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sm-contact-map-pill { position: absolute; left: 1rem; bottom: 1rem; z-index: 2; display: flex; align-items: center; gap: .6rem; max-width: calc(100% - 2rem); padding: .6rem 1rem; border-radius: 14px; background: rgba(255, 255, 255, .96); box-shadow: 0 10px 24px rgba(16, 24, 40, .18); color: var(--heading-color); text-decoration: none; }
+.sm-contact-map-pill .bi { flex: 0 0 auto; color: var(--main-color-one); font-size: 1.25rem; }
+.sm-contact-map-pill strong { display: block; font-family: var(--heading-font); font-size: .9rem; line-height: 1.25; }
+.sm-contact-map-pill small { display: block; font-size: .72rem; color: var(--main-color-one); font-weight: 600; }
+.sm-contact-map-pill:hover small { text-decoration: underline; }
+
+/* ---------- "Prefer talking instead?" ---------- */
+.sm-contact-talk {
+  --bs-card-border-color: color-mix(in srgb, var(--main-color-one) 22%, #fff); --bs-card-border-radius: 16px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--secondary-color) 20%, #fff) 0%, var(--bg-light-two) 100%);
+  box-shadow: 0 6px 20px rgba(16, 24, 40, .06);
+}
+.sm-contact-talk-ico { width: 52px; height: 52px; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; border-radius: 50%; background: #fff; border: 1px solid color-mix(in srgb, var(--main-color-one) 25%, #fff); color: var(--main-color-one); font-size: 1.4rem; }
+.sm-contact-cta { padding: .75rem 1.5rem; border-radius: 11px; font-family: var(--heading-font); font-weight: 600; white-space: nowrap; }
+.sm-contact-cta--wa { background: #fff; }
+.sm-contact-cta--wa:hover { background: var(--main-color-one); }
+
+@media (prefers-reduced-motion: reduce) { .sm-contact-social { transition: none; } .sm-contact-social:hover { transform: none; } }
+/* ===== Contact page end ===== */

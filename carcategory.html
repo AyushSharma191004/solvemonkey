@@ -1,0 +1,3665 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cars for Sale &amp; Exchange | Solve Monkey</title>
+    <meta
+      name="description"
+      content="Find the best deals on new and pre-owned cars. Buy, sell or exchange with genuine users near you."
+    />
+
+    <!-- Plus Jakarta Sans is only needed on the home hero; Ubuntu / Open Sans are the site fonts -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600&family=Ubuntu:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="carscategory.css" />
+  </head>
+  <body>
+    <!-- Navbar start-->
+    <header class="fixed-top">
+      <nav
+        class="navbar navbar-expand-lg sm-navbar"
+        aria-label="Main navigation"
+      >
+        <div class="container-fluid px-lg-4 px-xl-5">
+          <!-- Brand logo start-->
+          <a class="navbar-brand me-lg-4" href="index.html">
+            <span class="d-block sm-logo-wrap">
+              <img src="solve-logo.png" alt="Solve Monkey" />
+            </span>
+          </a>
+          <!-- Brand logo end-->
+
+          <!-- Mobile toggler -->
+          <button
+            class="navbar-toggler border-0 shadow-none"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#smNavbar"
+            aria-controls="smNavbar"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <i class="bi bi-list fs-2"></i>
+          </button>
+
+          <div class="collapse navbar-collapse" id="smNavbar">
+            <!-- Menu links start-->
+            <ul class="navbar-nav align-items-lg-center gap-lg-4 me-lg-4">
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="#">All Ads</a>
+              </li>
+
+              <!-- Categories mega dropdown start (data-bs-auto-close="outside" keeps it open while switching tabs) -->
+              <li class="nav-item dropdown sm-dropdown">
+                <a
+                  class="nav-link sm-link dropdown-toggle active"
+                  href="#"
+                  role="button"
+                  data-bs-toggle="dropdown"
+                  data-bs-auto-close="outside"
+                  aria-expanded="false"
+                >
+                  Categories <i class="bi bi-chevron-down ms-1"></i>
+                </a>
+
+                <div class="dropdown-menu sm-mega">
+                  <div class="row g-2">
+                    <!-- Left: main categories (Bootstrap vertical pills, no custom JS) -->
+                    <div class="col-lg-5 border-lg-end">
+                      <div
+                        class="nav flex-column nav-pills sm-cat-pills"
+                        role="tablist"
+                        aria-orientation="vertical"
+                      >
+                        <button
+                          class="nav-link active"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-mobiles"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-phone cat-icon"></i> Mobiles
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-bikes"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-bicycle cat-icon"></i> Bikes
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-cars"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-car-front cat-icon"></i> Cars
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                        <button
+                          class="nav-link"
+                          data-bs-toggle="pill"
+                          data-bs-target="#cat-properties"
+                          type="button"
+                          role="tab"
+                        >
+                          <i class="bi bi-house-door cat-icon"></i> Properties
+                          <i class="bi bi-chevron-right"></i>
+                        </button>
+                      </div>
+                    </div>
+
+                    <!-- Right: sub categories (loop these from backend categories) -->
+                    <div class="col-lg-7">
+                      <div class="tab-content ps-lg-2">
+                        <div
+                          class="tab-pane fade show active"
+                          id="cat-mobiles"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/mobiles"
+                            >View all Mobiles</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/mobiles/mobile-phones"
+                            >Mobile Phones</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-bikes"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/bikes"
+                            >View all Bikes</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/motorcycles"
+                            >Motorcycles</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/scooters"
+                            >Scooters</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/bikes/bicycles"
+                            >Bicycles</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-cars"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/cars"
+                            >View all Cars</a
+                          >
+                          <!-- <a class="sm-sub-link" href="https://solvemonkey.com/product-category/cars/cars">Cars</a> -->
+                          <a class="sm-sub-link" href="./carcategory.html"
+                            >Cars</a
+                          >
+                        </div>
+
+                        <div
+                          class="tab-pane fade"
+                          id="cat-properties"
+                          role="tabpanel"
+                        >
+                          <a
+                            class="sm-view-all d-block px-2 mb-1"
+                            href="https://solvemonkey.com/product-category/properties"
+                            >View all Properties</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/houses-apartments"
+                            >Houses &amp; Apartments</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/lands-plots"
+                            >Lands &amp; Plots</a
+                          >
+                          <a
+                            class="sm-sub-link"
+                            href="https://solvemonkey.com/product-category/properties/shops-offices"
+                            >Shops &amp; Offices</a
+                          >
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </li>
+              <!-- Categories mega dropdown end-->
+
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="aboutus.html">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="contactus.html">Contact</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link sm-link" href="#">Company Offer</a>
+              </li>
+            </ul>
+            <!-- Menu links end-->
+
+            <!-- Actions (messages + login) start-->
+            <div
+              class="d-flex align-items-center gap-3 ms-lg-auto my-3 my-lg-0"
+            >
+              <!-- Messages: replace 0 with backend unread count -->
+              <a
+                class="sm-icon-btn"
+                href="https://solvemonkey.com/message"
+                aria-label="Messages"
+              >
+                <i class="bi bi-envelope"></i><span class="sm-badge">0</span>
+              </a>
+              <span class="vr d-none d-lg-block"></span>
+              <!-- Login: keep your existing login modal trigger/attributes here -->
+              <a
+                class="btn btn-sm-outline d-inline-flex align-items-center gap-2"
+                href="#"
+              >
+                <i class="bi bi-person"></i> Login
+              </a>
+            </div>
+            <!-- Actions (messages + login) end-->
+          </div>
+        </div>
+      </nav>
+    </header>
+    <!-- Navbar end-->
+
+    <!-- Cars page: Hero / Search start-->
+    <section class="sm-cars-hero" aria-labelledby="smCarsTitle">
+      <div class="container">
+        <!-- <div class="container-fluid px-3 px-lg-4 px-xl-5"> -->
+        <!-- Breadcrumb start (Bootstrap breadcrumb)-->
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb sm-cars-breadcrumb mb-2">
+            <li class="breadcrumb-item">
+              <a href="https://solvemonkey.com/">Home</a>
+            </li>
+            <li class="breadcrumb-item">
+              <a href="https://solvemonkey.com/product-category/cars">Cars</a>
+            </li>
+            <li class="breadcrumb-item active" aria-current="page">Cars</li>
+          </ol>
+        </nav>
+        <!-- Breadcrumb end-->
+
+        <!-- Heading + subtitle start-->
+        <h1 class="sm-cars-title fw-bold mb-2" id="smCarsTitle">
+          Cars for <span>Sale &amp; Exchange</span>
+        </h1>
+        <p class="sm-cars-sub mb-3">
+          Find the best deals on new and pre-owned cars. Buy, sell or exchange
+          with genuine users near you.
+        </p>
+        <!-- Heading + subtitle end-->
+
+        <!-- Feature highlights start (flex utilities)-->
+        <ul class="list-unstyled d-flex flex-wrap gap-2 gap-md-4 p-0 mb-4">
+          <li class="sm-cars-feat d-flex align-items-center gap-2">
+            <span
+              class="sm-cars-feat-ico rounded-circle border bg-white d-inline-flex align-items-center justify-content-center flex-shrink-0"
+              aria-hidden="true"
+              ><i class="bi bi-car-front-fill"></i></span
+            >Owner-listed cars
+          </li>
+          <li class="sm-cars-feat d-flex align-items-center gap-2">
+            <span
+              class="sm-cars-feat-ico rounded-circle border bg-white d-inline-flex align-items-center justify-content-center flex-shrink-0"
+              aria-hidden="true"
+              ><i class="bi bi-chat-dots-fill"></i></span
+            >Direct chat, no middleman
+          </li>
+          <li class="sm-cars-feat d-flex align-items-center gap-2">
+            <span
+              class="sm-cars-feat-ico rounded-circle border bg-white d-inline-flex align-items-center justify-content-center flex-shrink-0"
+              aria-hidden="true"
+              ><i class="bi bi-arrow-left-right"></i></span
+            >Exchange across cities
+          </li>
+        </ul>
+        <!-- Feature highlights end-->
+
+        <!-- Search filter bar start (Bootstrap grid: row g-0 + col classes)
+         If the live page has no State / City / keyword backend filter, delete this whole <form>.
+         Loop the <option>s from backend if you keep it. -->
+        <form
+          class="sm-cars-search row g-0 bg-white border rounded-4 overflow-hidden shadow-sm"
+          role="search"
+          action="#"
+          method="get"
+        >
+          <div
+            class="col-12 col-sm-6 col-lg-3 sm-cars-field sm-cars-field--state d-flex align-items-center gap-2 px-3"
+          >
+            <i class="bi bi-map" aria-hidden="true"></i>
+            <label for="smCarsState" class="visually-hidden"
+              >Select State</label
+            >
+            <select
+              id="smCarsState"
+              name="state"
+              class="form-select border-0 shadow-none bg-transparent fw-semibold px-0"
+            >
+              <option value="" selected>Select State</option>
+              <option>Rajasthan</option>
+              <option>Delhi</option>
+              <option>Maharashtra</option>
+              <option>Gujarat</option>
+            </select>
+          </div>
+
+          <div
+            class="col-12 col-sm-6 col-lg-3 sm-cars-field sm-cars-field--city d-flex align-items-center gap-2 px-3"
+          >
+            <i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+            <label for="smCarsCity" class="visually-hidden">Select City</label>
+            <select
+              id="smCarsCity"
+              name="city"
+              class="form-select border-0 shadow-none bg-transparent fw-semibold px-0"
+            >
+              <option value="" selected>Select City</option>
+              <option>Jaipur</option>
+              <option>Jodhpur</option>
+              <option>Udaipur</option>
+              <option>Kota</option>
+            </select>
+          </div>
+
+          <div
+            class="col-12 col-lg sm-cars-field d-flex align-items-center gap-2 px-3"
+          >
+            <i class="bi bi-search" aria-hidden="true"></i>
+            <label for="smCarsKeyword" class="visually-hidden"
+              >Search cars</label
+            >
+            <input
+              type="search"
+              id="smCarsKeyword"
+              name="q"
+              class="form-control border-0 shadow-none bg-transparent px-0"
+              placeholder="Search by brand, model or keyword..."
+            />
+          </div>
+
+          <div class="col-12 col-lg-auto d-grid">
+            <button type="submit" class="btn btn-sm-primary px-5">
+              Search
+            </button>
+          </div>
+        </form>
+        <!-- Search filter bar end-->
+      </div>
+    </section>
+    <!-- Cars page: Hero / Search end-->
+
+    <!-- Category tabs start: quick switch to other categories.
+     Bootstrap nav-underline, one row; on small screens it scrolls sideways (swipe) with edge shadows as a hint.
+     Loop from backend categories; put class "active" + aria-current="page" on the current one. -->
+    <section
+      class="sm-cars-tabs bg-white border-bottom"
+      aria-label="Browse other categories"
+    >
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <ul
+          class="nav nav-underline flex-nowrap overflow-x-auto position-relative sm-cars-tabs-nav"
+        >
+          <li class="nav-item flex-shrink-0">
+            <a
+              class="nav-link sm-cars-tab d-flex align-items-center gap-2 text-nowrap py-3 px-3 px-lg-4"
+              href="https://solvemonkey.com/product-category/mobiles"
+            >
+              <span
+                class="sm-cars-tab-ico rounded-3 d-inline-flex align-items-center justify-content-center"
+                aria-hidden="true"
+                ><i class="bi bi-phone"></i></span
+              >Mobiles</a
+            >
+          </li>
+          <li class="nav-item flex-shrink-0">
+            <a
+              class="nav-link sm-cars-tab d-flex align-items-center gap-2 text-nowrap py-3 px-3 px-lg-4"
+              href="https://solvemonkey.com/product-category/bikes"
+            >
+              <span
+                class="sm-cars-tab-ico rounded-3 d-inline-flex align-items-center justify-content-center"
+                aria-hidden="true"
+                ><i class="bi bi-bicycle"></i></span
+              >Bikes</a
+            >
+          </li>
+          <li class="nav-item flex-shrink-0">
+            <a
+              class="nav-link sm-cars-tab active d-flex align-items-center gap-2 text-nowrap py-3 px-3 px-lg-4"
+              href="https://solvemonkey.com/product-category/cars"
+              aria-current="page"
+            >
+              <span
+                class="sm-cars-tab-ico rounded-3 d-inline-flex align-items-center justify-content-center"
+                aria-hidden="true"
+                ><i class="bi bi-car-front-fill"></i></span
+              >Cars</a
+            >
+          </li>
+          <li class="nav-item flex-shrink-0">
+            <a
+              class="nav-link sm-cars-tab d-flex align-items-center gap-2 text-nowrap py-3 px-3 px-lg-4"
+              href="https://solvemonkey.com/product-category/properties"
+            >
+              <span
+                class="sm-cars-tab-ico rounded-3 d-inline-flex align-items-center justify-content-center"
+                aria-hidden="true"
+                ><i class="bi bi-house-door-fill"></i></span
+              >Properties</a
+            >
+          </li>
+          <li class="nav-item flex-shrink-0">
+            <a
+              class="nav-link sm-cars-tab d-flex align-items-center gap-2 text-nowrap py-3 px-3 px-lg-4"
+              href="https://solvemonkey.com/product-category/home-furniture"
+            >
+              <span
+                class="sm-cars-tab-ico rounded-3 d-inline-flex align-items-center justify-content-center"
+                aria-hidden="true"
+                ><i class="bi bi-lamp-fill"></i></span
+              >Home &amp; Furniture</a
+            >
+          </li>
+          <li class="nav-item flex-shrink-0">
+            <a
+              class="nav-link sm-cars-tab d-flex align-items-center gap-2 text-nowrap py-3 px-3 px-lg-4"
+              href="https://solvemonkey.com/product-category/electronics"
+            >
+              <span
+                class="sm-cars-tab-ico rounded-3 d-inline-flex align-items-center justify-content-center"
+                aria-hidden="true"
+                ><i class="bi bi-laptop"></i></span
+              >Electronics</a
+            >
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Category tabs end-->
+
+    <!-- Cars: Filters + Listing start-->
+    <section class="sm-cars-listing py-4 py-lg-5" aria-label="Cars listing">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <div class="row gx-lg-4">
+          <!-- Filters (desktop: sticky sidebar card; below lg: Bootstrap offcanvas) start-->
+          <div class="col-lg-3">
+            <div class="sm-cars-sticky">
+              <aside
+                class="offcanvas-lg offcanvas-start sm-cars-filters"
+                tabindex="-1"
+                id="smCarsFilters"
+                aria-labelledby="smCarsFiltersTitle"
+              >
+                <div class="offcanvas-header border-bottom">
+                  <h2 class="offcanvas-title h5" id="smCarsFiltersTitle">
+                    Filters
+                  </h2>
+                  <button
+                    type="button"
+                    class="btn-close"
+                    data-bs-dismiss="offcanvas"
+                    data-bs-target="#smCarsFilters"
+                    aria-label="Close"
+                  ></button>
+                </div>
+                <div class="offcanvas-body">
+                  <!-- Filter form: backend PHP handles the GET params (type, price_min, price_max, brand[], variant[], year[], fuel[], transmission[], owner[], sort) -->
+                  <form
+                    class="sm-cars-filter-body w-100"
+                    id="smCarsFilterForm"
+                    action="#"
+                    method="get"
+                  >
+                    <div
+                      class="d-flex align-items-center justify-content-between mb-3"
+                    >
+                      <h2
+                        class="sm-cars-filters-heading h6 mb-0 d-none d-lg-block"
+                      >
+                        Filters
+                      </h2>
+                      <a href="./carcategory.html" class="sm-cars-clear ms-auto"
+                        >Clear All</a
+                      >
+                    </div>
+
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Listing Type</legend>
+                      <div
+                        class="btn-group w-100 sm-cars-seggroup"
+                        role="group"
+                        aria-label="Listing type"
+                      >
+                        <input
+                          type="radio"
+                          class="btn-check"
+                          name="type"
+                          id="smCarsType0"
+                          value=""
+                          checked
+                        /><label class="btn sm-cars-seg" for="smCarsType0"
+                          >All</label
+                        ><input
+                          type="radio"
+                          class="btn-check"
+                          name="type"
+                          id="smCarsType1"
+                          value="sell"
+                        /><label class="btn sm-cars-seg" for="smCarsType1"
+                          >Sell</label
+                        ><input
+                          type="radio"
+                          class="btn-check"
+                          name="type"
+                          id="smCarsType2"
+                          value="exchange"
+                        /><label class="btn sm-cars-seg" for="smCarsType2"
+                          >Exchange</label
+                        ><input
+                          type="radio"
+                          class="btn-check"
+                          name="type"
+                          id="smCarsType3"
+                          value="rent"
+                        /><label class="btn sm-cars-seg" for="smCarsType3"
+                          >Rent</label
+                        >
+                      </div>
+                    </fieldset>
+
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Price Range</legend>
+                      <input
+                        type="range"
+                        class="form-range sm-cars-range"
+                        id="smCarsPriceRange"
+                        min="1"
+                        max="35"
+                        step="1"
+                        value="18"
+                        aria-label="Maximum price in lakh"
+                      />
+                      <div
+                        class="d-flex justify-content-between sm-cars-count mb-2"
+                      >
+                        <span>&#8377; 1 Lakh</span><span>&#8377; 35+ Lakh</span>
+                      </div>
+                      <div class="row g-2">
+                        <div class="col-6">
+                          <div class="input-group input-group-sm">
+                            <span class="input-group-text">&#8377;</span
+                            ><input
+                              type="number"
+                              min="0"
+                              class="form-control"
+                              name="price_min"
+                              placeholder="Min"
+                              aria-label="Minimum price"
+                            />
+                          </div>
+                        </div>
+                        <div class="col-6">
+                          <div class="input-group input-group-sm">
+                            <span class="input-group-text">&#8377;</span
+                            ><input
+                              type="number"
+                              min="0"
+                              class="form-control"
+                              name="price_max"
+                              id="smCarsPriceMax"
+                              placeholder="Max"
+                              aria-label="Maximum price"
+                            />
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend
+                        class="sm-cars-fg-title d-flex justify-content-between align-items-center"
+                      >
+                        Popular Brands
+                        <button
+                          type="button"
+                          class="btn btn-link sm-cars-more p-0"
+                          data-bs-toggle="collapse"
+                          data-bs-target="#smCarsPopMore"
+                          aria-expanded="false"
+                          aria-controls="smCarsPopMore"
+                        >
+                          <span class="sm-cars-more-show">See All</span
+                          ><span class="sm-cars-more-hide">See Less</span>
+                        </button>
+                      </legend>
+                      <!-- Backend: first 6 popular brands in the row, the rest inside #smCarsPopMore. Replace the letter with <img src="brand-logo"> -->
+                      <div class="row row-cols-3 g-2">
+                        <div class="col">
+                          <input
+                            type="checkbox"
+                            class="btn-check"
+                            name="brand[]"
+                            value="Maruti Suzuki"
+                            id="smCarsPop1"
+                          /><label
+                            class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                            for="smCarsPop1"
+                            ><span class="sm-cars-brand-logo" aria-hidden="true"
+                              >M</span
+                            ><span class="text-center lh-sm"
+                              >Maruti Suzuki</span
+                            ></label
+                          >
+                        </div>
+                        <div class="col">
+                          <input
+                            type="checkbox"
+                            class="btn-check"
+                            name="brand[]"
+                            value="Hyundai"
+                            id="smCarsPop2"
+                          /><label
+                            class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                            for="smCarsPop2"
+                            ><span class="sm-cars-brand-logo" aria-hidden="true"
+                              >H</span
+                            ><span class="text-center lh-sm"
+                              >Hyundai</span
+                            ></label
+                          >
+                        </div>
+                        <div class="col">
+                          <input
+                            type="checkbox"
+                            class="btn-check"
+                            name="brand[]"
+                            value="Mahindra"
+                            id="smCarsPop3"
+                          /><label
+                            class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                            for="smCarsPop3"
+                            ><span class="sm-cars-brand-logo" aria-hidden="true"
+                              >M</span
+                            ><span class="text-center lh-sm"
+                              >Mahindra</span
+                            ></label
+                          >
+                        </div>
+                        <div class="col">
+                          <input
+                            type="checkbox"
+                            class="btn-check"
+                            name="brand[]"
+                            value="Toyota"
+                            id="smCarsPop4"
+                          /><label
+                            class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                            for="smCarsPop4"
+                            ><span class="sm-cars-brand-logo" aria-hidden="true"
+                              >T</span
+                            ><span class="text-center lh-sm"
+                              >Toyota</span
+                            ></label
+                          >
+                        </div>
+                        <div class="col">
+                          <input
+                            type="checkbox"
+                            class="btn-check"
+                            name="brand[]"
+                            value="Tata"
+                            id="smCarsPop5"
+                          /><label
+                            class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                            for="smCarsPop5"
+                            ><span class="sm-cars-brand-logo" aria-hidden="true"
+                              >T</span
+                            ><span class="text-center lh-sm">Tata</span></label
+                          >
+                        </div>
+                        <div class="col">
+                          <input
+                            type="checkbox"
+                            class="btn-check"
+                            name="brand[]"
+                            value="Honda"
+                            id="smCarsPop6"
+                          /><label
+                            class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                            for="smCarsPop6"
+                            ><span class="sm-cars-brand-logo" aria-hidden="true"
+                              >H</span
+                            ><span class="text-center lh-sm">Honda</span></label
+                          >
+                        </div>
+                      </div>
+                      <div class="collapse" id="smCarsPopMore">
+                        <div class="sm-cars-scroll mt-2">
+                          <div class="row row-cols-3 g-2">
+                            <div class="col">
+                              <input
+                                type="checkbox"
+                                class="btn-check"
+                                name="brand[]"
+                                value="Kia"
+                                id="smCarsPop7"
+                              /><label
+                                class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                                for="smCarsPop7"
+                                ><span
+                                  class="sm-cars-brand-logo"
+                                  aria-hidden="true"
+                                  >K</span
+                                ><span class="text-center lh-sm"
+                                  >Kia</span
+                                ></label
+                              >
+                            </div>
+                            <div class="col">
+                              <input
+                                type="checkbox"
+                                class="btn-check"
+                                name="brand[]"
+                                value="MG"
+                                id="smCarsPop8"
+                              /><label
+                                class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                                for="smCarsPop8"
+                                ><span
+                                  class="sm-cars-brand-logo"
+                                  aria-hidden="true"
+                                  >M</span
+                                ><span class="text-center lh-sm"
+                                  >MG</span
+                                ></label
+                              >
+                            </div>
+                            <div class="col">
+                              <input
+                                type="checkbox"
+                                class="btn-check"
+                                name="brand[]"
+                                value="Ford"
+                                id="smCarsPop9"
+                              /><label
+                                class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                                for="smCarsPop9"
+                                ><span
+                                  class="sm-cars-brand-logo"
+                                  aria-hidden="true"
+                                  >F</span
+                                ><span class="text-center lh-sm"
+                                  >Ford</span
+                                ></label
+                              >
+                            </div>
+                            <div class="col">
+                              <input
+                                type="checkbox"
+                                class="btn-check"
+                                name="brand[]"
+                                value="Skoda"
+                                id="smCarsPop10"
+                              /><label
+                                class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                                for="smCarsPop10"
+                                ><span
+                                  class="sm-cars-brand-logo"
+                                  aria-hidden="true"
+                                  >S</span
+                                ><span class="text-center lh-sm"
+                                  >Skoda</span
+                                ></label
+                              >
+                            </div>
+                            <div class="col">
+                              <input
+                                type="checkbox"
+                                class="btn-check"
+                                name="brand[]"
+                                value="Volkswagen"
+                                id="smCarsPop11"
+                              /><label
+                                class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                                for="smCarsPop11"
+                                ><span
+                                  class="sm-cars-brand-logo"
+                                  aria-hidden="true"
+                                  >V</span
+                                ><span class="text-center lh-sm"
+                                  >Volkswagen</span
+                                ></label
+                              >
+                            </div>
+                            <div class="col">
+                              <input
+                                type="checkbox"
+                                class="btn-check"
+                                name="brand[]"
+                                value="Renault"
+                                id="smCarsPop12"
+                              /><label
+                                class="btn sm-cars-brand w-100 d-flex flex-column align-items-center gap-1 py-2 px-1"
+                                for="smCarsPop12"
+                                ><span
+                                  class="sm-cars-brand-logo"
+                                  aria-hidden="true"
+                                  >R</span
+                                ><span class="text-center lh-sm"
+                                  >Renault</span
+                                ></label
+                              >
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">All Brands</legend>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="brand[]"
+                          value="Audi"
+                          id="smCarsBrand1"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsBrand1"
+                          ><span>Audi</span
+                          ><span class="sm-cars-count">(3)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="brand[]"
+                          value="BMW"
+                          id="smCarsBrand2"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsBrand2"
+                          ><span>BMW</span
+                          ><span class="sm-cars-count">(32)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="brand[]"
+                          value="Chevrolet"
+                          id="smCarsBrand3"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsBrand3"
+                          ><span>Chevrolet</span
+                          ><span class="sm-cars-count">(61)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="brand[]"
+                          value="Datsun"
+                          id="smCarsBrand4"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsBrand4"
+                          ><span>Datsun</span
+                          ><span class="sm-cars-count">(10)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="brand[]"
+                          value="Fiat"
+                          id="smCarsBrand5"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsBrand5"
+                          ><span>Fiat</span
+                          ><span class="sm-cars-count">(39)</span></label
+                        >
+                      </div>
+                      <div class="collapse" id="smCarsBrandMore">
+                        <div class="sm-cars-scroll">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Force"
+                              id="smCarsBrand6"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand6"
+                              ><span>Force</span
+                              ><span class="sm-cars-count">(68)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Ford"
+                              id="smCarsBrand7"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand7"
+                              ><span>Ford</span
+                              ><span class="sm-cars-count">(17)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Isuzu"
+                              id="smCarsBrand8"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand8"
+                              ><span>Isuzu</span
+                              ><span class="sm-cars-count">(46)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Jaguar"
+                              id="smCarsBrand9"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand9"
+                              ><span>Jaguar</span
+                              ><span class="sm-cars-count">(75)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Jeep"
+                              id="smCarsBrand10"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand10"
+                              ><span>Jeep</span
+                              ><span class="sm-cars-count">(24)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Kia"
+                              id="smCarsBrand11"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand11"
+                              ><span>Kia</span
+                              ><span class="sm-cars-count">(53)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Land Rover"
+                              id="smCarsBrand12"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand12"
+                              ><span>Land Rover</span
+                              ><span class="sm-cars-count">(82)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Lexus"
+                              id="smCarsBrand13"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand13"
+                              ><span>Lexus</span
+                              ><span class="sm-cars-count">(31)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="MG"
+                              id="smCarsBrand14"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand14"
+                              ><span>MG</span
+                              ><span class="sm-cars-count">(60)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Mercedes-Benz"
+                              id="smCarsBrand15"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand15"
+                              ><span>Mercedes-Benz</span
+                              ><span class="sm-cars-count">(9)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Mini"
+                              id="smCarsBrand16"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand16"
+                              ><span>Mini</span
+                              ><span class="sm-cars-count">(38)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Mitsubishi"
+                              id="smCarsBrand17"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand17"
+                              ><span>Mitsubishi</span
+                              ><span class="sm-cars-count">(67)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Nissan"
+                              id="smCarsBrand18"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand18"
+                              ><span>Nissan</span
+                              ><span class="sm-cars-count">(16)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Porsche"
+                              id="smCarsBrand19"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand19"
+                              ><span>Porsche</span
+                              ><span class="sm-cars-count">(45)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Renault"
+                              id="smCarsBrand20"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand20"
+                              ><span>Renault</span
+                              ><span class="sm-cars-count">(74)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Skoda"
+                              id="smCarsBrand21"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand21"
+                              ><span>Skoda</span
+                              ><span class="sm-cars-count">(23)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Volkswagen"
+                              id="smCarsBrand22"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand22"
+                              ><span>Volkswagen</span
+                              ><span class="sm-cars-count">(52)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Volvo"
+                              id="smCarsBrand23"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand23"
+                              ><span>Volvo</span
+                              ><span class="sm-cars-count">(81)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Ambassador"
+                              id="smCarsBrand24"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand24"
+                              ><span>Ambassador</span
+                              ><span class="sm-cars-count">(30)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Hindustan Motors"
+                              id="smCarsBrand25"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand25"
+                              ><span>Hindustan Motors</span
+                              ><span class="sm-cars-count">(59)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Premier"
+                              id="smCarsBrand26"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand26"
+                              ><span>Premier</span
+                              ><span class="sm-cars-count">(8)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Mahindra Renault"
+                              id="smCarsBrand27"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand27"
+                              ><span>Mahindra Renault</span
+                              ><span class="sm-cars-count">(37)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Bentley"
+                              id="smCarsBrand28"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand28"
+                              ><span>Bentley</span
+                              ><span class="sm-cars-count">(66)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Maserati"
+                              id="smCarsBrand29"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand29"
+                              ><span>Maserati</span
+                              ><span class="sm-cars-count">(15)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="brand[]"
+                              value="Ferrari"
+                              id="smCarsBrand30"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsBrand30"
+                              ><span>Ferrari</span
+                              ><span class="sm-cars-count">(44)</span></label
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-link sm-cars-more p-0 mt-1"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#smCarsBrandMore"
+                        aria-expanded="false"
+                        aria-controls="smCarsBrandMore"
+                      >
+                        <span class="sm-cars-more-show">Show More</span
+                        ><span class="sm-cars-more-hide">Show Less</span>
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      </button>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Variant</legend>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="variant[]"
+                          value="VXI"
+                          id="smCarsVar1"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsVar1"
+                          ><span>VXI</span
+                          ><span class="sm-cars-count">(120)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="variant[]"
+                          value="ZXI"
+                          id="smCarsVar2"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsVar2"
+                          ><span>ZXI</span
+                          ><span class="sm-cars-count">(58)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="variant[]"
+                          value="LXI"
+                          id="smCarsVar3"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsVar3"
+                          ><span>LXI</span
+                          ><span class="sm-cars-count">(76)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="variant[]"
+                          value="ZXI+"
+                          id="smCarsVar4"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsVar4"
+                          ><span>ZXI+</span
+                          ><span class="sm-cars-count">(68)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="variant[]"
+                          value="ZXI AMT"
+                          id="smCarsVar5"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsVar5"
+                          ><span>ZXI AMT</span
+                          ><span class="sm-cars-count">(54)</span></label
+                        >
+                      </div>
+                      <div class="collapse" id="smCarsVarMore">
+                        <div class="sm-cars-scroll">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="VXI AMT"
+                              id="smCarsVar6"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar6"
+                              ><span>VXI AMT</span
+                              ><span class="sm-cars-count">(9)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="LXI CNG"
+                              id="smCarsVar7"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar7"
+                              ><span>LXI CNG</span
+                              ><span class="sm-cars-count">(46)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="VXI CNG"
+                              id="smCarsVar8"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar8"
+                              ><span>VXI CNG</span
+                              ><span class="sm-cars-count">(83)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="ZXI CNG"
+                              id="smCarsVar9"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar9"
+                              ><span>ZXI CNG</span
+                              ><span class="sm-cars-count">(30)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Sigma"
+                              id="smCarsVar10"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar10"
+                              ><span>Sigma</span
+                              ><span class="sm-cars-count">(67)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Delta"
+                              id="smCarsVar11"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar11"
+                              ><span>Delta</span
+                              ><span class="sm-cars-count">(14)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Zeta"
+                              id="smCarsVar12"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar12"
+                              ><span>Zeta</span
+                              ><span class="sm-cars-count">(51)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Alpha"
+                              id="smCarsVar13"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar13"
+                              ><span>Alpha</span
+                              ><span class="sm-cars-count">(88)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Delta+ AMT"
+                              id="smCarsVar14"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar14"
+                              ><span>Delta+ AMT</span
+                              ><span class="sm-cars-count">(35)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Zeta AMT"
+                              id="smCarsVar15"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar15"
+                              ><span>Zeta AMT</span
+                              ><span class="sm-cars-count">(72)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Alpha AMT"
+                              id="smCarsVar16"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar16"
+                              ><span>Alpha AMT</span
+                              ><span class="sm-cars-count">(19)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="S"
+                              id="smCarsVar17"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar17"
+                              ><span>S</span
+                              ><span class="sm-cars-count">(56)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="SX"
+                              id="smCarsVar18"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar18"
+                              ><span>SX</span
+                              ><span class="sm-cars-count">(93)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="SX(O)"
+                              id="smCarsVar19"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar19"
+                              ><span>SX(O)</span
+                              ><span class="sm-cars-count">(40)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="E"
+                              id="smCarsVar20"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar20"
+                              ><span>E</span
+                              ><span class="sm-cars-count">(77)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="EX"
+                              id="smCarsVar21"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar21"
+                              ><span>EX</span
+                              ><span class="sm-cars-count">(24)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Magna"
+                              id="smCarsVar22"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar22"
+                              ><span>Magna</span
+                              ><span class="sm-cars-count">(61)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Sportz"
+                              id="smCarsVar23"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar23"
+                              ><span>Sportz</span
+                              ><span class="sm-cars-count">(98)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Asta"
+                              id="smCarsVar24"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar24"
+                              ><span>Asta</span
+                              ><span class="sm-cars-count">(45)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="Asta(O)"
+                              id="smCarsVar25"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar25"
+                              ><span>Asta(O)</span
+                              ><span class="sm-cars-count">(82)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="XE"
+                              id="smCarsVar26"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar26"
+                              ><span>XE</span
+                              ><span class="sm-cars-count">(29)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="XM"
+                              id="smCarsVar27"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar27"
+                              ><span>XM</span
+                              ><span class="sm-cars-count">(66)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="XZ"
+                              id="smCarsVar28"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar28"
+                              ><span>XZ</span
+                              ><span class="sm-cars-count">(13)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="XZ+"
+                              id="smCarsVar29"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar29"
+                              ><span>XZ+</span
+                              ><span class="sm-cars-count">(50)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="XT"
+                              id="smCarsVar30"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar30"
+                              ><span>XT</span
+                              ><span class="sm-cars-count">(87)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="AX3"
+                              id="smCarsVar31"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar31"
+                              ><span>AX3</span
+                              ><span class="sm-cars-count">(34)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="AX5"
+                              id="smCarsVar32"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar32"
+                              ><span>AX5</span
+                              ><span class="sm-cars-count">(71)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="AX7"
+                              id="smCarsVar33"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar33"
+                              ><span>AX7</span
+                              ><span class="sm-cars-count">(18)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="LX"
+                              id="smCarsVar34"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar34"
+                              ><span>LX</span
+                              ><span class="sm-cars-count">(55)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="variant[]"
+                              value="ZX"
+                              id="smCarsVar35"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsVar35"
+                              ><span>ZX</span
+                              ><span class="sm-cars-count">(92)</span></label
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-link sm-cars-more p-0 mt-1"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#smCarsVarMore"
+                        aria-expanded="false"
+                        aria-controls="smCarsVarMore"
+                      >
+                        <span class="sm-cars-more-show">Show More</span
+                        ><span class="sm-cars-more-hide">Show Less</span>
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      </button>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Model Year</legend>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="year[]"
+                          value="2024"
+                          id="smCarsYear1"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsYear1"
+                          ><span>2024</span
+                          ><span class="sm-cars-count">(320)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="year[]"
+                          value="2023"
+                          id="smCarsYear2"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsYear2"
+                          ><span>2023</span
+                          ><span class="sm-cars-count">(56)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="year[]"
+                          value="2022"
+                          id="smCarsYear3"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsYear3"
+                          ><span>2022</span
+                          ><span class="sm-cars-count">(76)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="year[]"
+                          value="2021"
+                          id="smCarsYear4"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsYear4"
+                          ><span>2021</span
+                          ><span class="sm-cars-count">(64)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="year[]"
+                          value="2020"
+                          id="smCarsYear5"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsYear5"
+                          ><span>2020</span
+                          ><span class="sm-cars-count">(54)</span></label
+                        >
+                      </div>
+                      <div class="collapse" id="smCarsYearMore">
+                        <div class="sm-cars-scroll">
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2019"
+                              id="smCarsYear6"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear6"
+                              ><span>2019</span
+                              ><span class="sm-cars-count">(39)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2018"
+                              id="smCarsYear7"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear7"
+                              ><span>2018</span
+                              ><span class="sm-cars-count">(32)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2017"
+                              id="smCarsYear8"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear8"
+                              ><span>2017</span
+                              ><span class="sm-cars-count">(25)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2016"
+                              id="smCarsYear9"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear9"
+                              ><span>2016</span
+                              ><span class="sm-cars-count">(18)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2015"
+                              id="smCarsYear10"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear10"
+                              ><span>2015</span
+                              ><span class="sm-cars-count">(11)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2014"
+                              id="smCarsYear11"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear11"
+                              ><span>2014</span
+                              ><span class="sm-cars-count">(64)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2013"
+                              id="smCarsYear12"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear12"
+                              ><span>2013</span
+                              ><span class="sm-cars-count">(57)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2012"
+                              id="smCarsYear13"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear13"
+                              ><span>2012</span
+                              ><span class="sm-cars-count">(50)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2011"
+                              id="smCarsYear14"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear14"
+                              ><span>2011</span
+                              ><span class="sm-cars-count">(43)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2010"
+                              id="smCarsYear15"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear15"
+                              ><span>2010</span
+                              ><span class="sm-cars-count">(36)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2009"
+                              id="smCarsYear16"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear16"
+                              ><span>2009</span
+                              ><span class="sm-cars-count">(29)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2008"
+                              id="smCarsYear17"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear17"
+                              ><span>2008</span
+                              ><span class="sm-cars-count">(22)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2007"
+                              id="smCarsYear18"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear18"
+                              ><span>2007</span
+                              ><span class="sm-cars-count">(15)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2006"
+                              id="smCarsYear19"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear19"
+                              ><span>2006</span
+                              ><span class="sm-cars-count">(8)</span></label
+                            >
+                          </div>
+                          <div class="form-check">
+                            <input
+                              class="form-check-input"
+                              type="checkbox"
+                              name="year[]"
+                              value="2005"
+                              id="smCarsYear20"
+                            /><label
+                              class="form-check-label d-flex justify-content-between gap-2"
+                              for="smCarsYear20"
+                              ><span>2005</span
+                              ><span class="sm-cars-count">(61)</span></label
+                            >
+                          </div>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        class="btn btn-link sm-cars-more p-0 mt-1"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#smCarsYearMore"
+                        aria-expanded="false"
+                        aria-controls="smCarsYearMore"
+                      >
+                        <span class="sm-cars-more-show">Show More</span
+                        ><span class="sm-cars-more-hide">Show Less</span>
+                        <i class="bi bi-chevron-down" aria-hidden="true"></i>
+                      </button>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Fuel Type</legend>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fuel[]"
+                          value="Petrol"
+                          id="smCarsFuel1"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsFuel1"
+                          ><span>Petrol</span
+                          ><span class="sm-cars-count">(210)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fuel[]"
+                          value="Diesel"
+                          id="smCarsFuel2"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsFuel2"
+                          ><span>Diesel</span
+                          ><span class="sm-cars-count">(142)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fuel[]"
+                          value="CNG"
+                          id="smCarsFuel3"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsFuel3"
+                          ><span>CNG</span
+                          ><span class="sm-cars-count">(34)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="fuel[]"
+                          value="Electric"
+                          id="smCarsFuel4"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsFuel4"
+                          ><span>Electric</span
+                          ><span class="sm-cars-count">(18)</span></label
+                        >
+                      </div>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Transmission</legend>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="transmission[]"
+                          value="Manual"
+                          id="smCarsTrans1"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsTrans1"
+                          ><span>Manual</span
+                          ><span class="sm-cars-count">(260)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="transmission[]"
+                          value="Automatic"
+                          id="smCarsTrans2"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsTrans2"
+                          ><span>Automatic</span
+                          ><span class="sm-cars-count">(144)</span></label
+                        >
+                      </div>
+                    </fieldset>
+                    <fieldset class="sm-cars-fg">
+                      <legend class="sm-cars-fg-title">Owners</legend>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="owner[]"
+                          value="1st Owner"
+                          id="smCarsOwner1"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsOwner1"
+                          ><span>1st Owner</span
+                          ><span class="sm-cars-count">(28)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="owner[]"
+                          value="2nd Owner"
+                          id="smCarsOwner2"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsOwner2"
+                          ><span>2nd Owner</span
+                          ><span class="sm-cars-count">(23)</span></label
+                        >
+                      </div>
+                      <div class="form-check">
+                        <input
+                          class="form-check-input"
+                          type="checkbox"
+                          name="owner[]"
+                          value="3rd Owner"
+                          id="smCarsOwner3"
+                        /><label
+                          class="form-check-label d-flex justify-content-between gap-2"
+                          for="smCarsOwner3"
+                          ><span>3rd Owner</span
+                          ><span class="sm-cars-count">(40)</span></label
+                        >
+                      </div>
+                    </fieldset>
+
+                    <div class="sm-cars-apply">
+                      <button type="submit" class="btn btn-sm-primary w-100">
+                        Apply Filters
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </aside>
+            </div>
+          </div>
+          <!-- Filters end-->
+
+          <!-- Cars listing start-->
+          <div class="col-lg-9">
+            <!-- Toolbar: result count + mobile filter button + sort -->
+            <div
+              class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3"
+            >
+              <p class="sm-cars-found mb-0">
+                Showing 1-9 of <strong>432</strong> Cars Found
+              </p>
+              <div class="d-flex align-items-center gap-2">
+                <button
+                  type="button"
+                  class="btn btn-sm-outline btn-sm d-lg-none"
+                  data-bs-toggle="offcanvas"
+                  data-bs-target="#smCarsFilters"
+                  aria-controls="smCarsFilters"
+                >
+                  <i class="bi bi-sliders me-1" aria-hidden="true"></i>Filters
+                </button>
+                <label for="smCarsSort" class="visually-hidden">Sort by</label>
+                <!-- form= links this select to the filter form; submits on change (backend reads "sort") -->
+                <select
+                  id="smCarsSort"
+                  name="sort"
+                  form="smCarsFilterForm"
+                  class="form-select form-select-sm w-auto"
+                  onchange="this.form.submit()"
+                >
+                  <option value="latest" selected>Sort by: Latest First</option>
+                  <option value="price_asc">Price: Low to High</option>
+                  <option value="price_desc">Price: High to Low</option>
+                  <option value="year_desc">Model Year: Newest First</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Cards: 1 col mobile, 2 cols sm/lg, 3 cols xl+. Repeat .col in your backend loop -->
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-3 g-xl-4">
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Maruti Suzuki Swift VXI 2019"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--sell position-absolute top-0 start-0 m-2"
+                      >Sell</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a
+                        href="cardetail.html"
+                        class="stretched-link text-decoration-none"
+                        >Maruti Suzuki Swift VXI (2019)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 4,80,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2019
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >32,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Petrol
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Manual
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-12" class="flex-shrink-0"
+                        >12 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Hyundai Creta SX(O) 2022"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--exchange position-absolute top-0 start-0 m-2"
+                      >Exchange</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Hyundai Creta SX(O) (2022)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 12,50,000</span
+                      ><span class="badge sm-cars-neg sm-cars-neg--fixed"
+                        >Fixed Price</span
+                      >
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2022
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >18,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Diesel
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Automatic
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-11" class="flex-shrink-0"
+                        >11 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Tata Nexon XZ+ 2022"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--sell position-absolute top-0 start-0 m-2"
+                      >Sell</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Tata Nexon XZ+ (2022)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 8,75,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2022
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >24,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Petrol
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Manual
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-10" class="flex-shrink-0"
+                        >10 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Toyota Fortuner 4x4 2020"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--rent position-absolute top-0 start-0 m-2"
+                      >Rent</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Toyota Fortuner 4x4 (2020)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 28,00,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2020
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >45,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Diesel
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Automatic
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-09" class="flex-shrink-0"
+                        >09 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Hyundai i20 Asta 2022"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--sell position-absolute top-0 start-0 m-2"
+                      >Sell</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Hyundai i20 Asta (2022)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 6,45,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2022
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >28,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Petrol
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Manual
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-08" class="flex-shrink-0"
+                        >08 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Maruti Suzuki Baleno Zeta 2021"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--exchange position-absolute top-0 start-0 m-2"
+                      >Exchange</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Maruti Suzuki Baleno Zeta (2021)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 7,20,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2021
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >36,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Petrol
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Automatic
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-07" class="flex-shrink-0"
+                        >07 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Mahindra XUV700 AX7 2022"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--sell position-absolute top-0 start-0 m-2"
+                      >Sell</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Mahindra XUV700 AX7 (2022)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 22,50,000</span
+                      ><span class="badge sm-cars-neg sm-cars-neg--fixed"
+                        >Fixed Price</span
+                      >
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2022
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >30,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Diesel
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Automatic
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-06" class="flex-shrink-0"
+                        >06 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Honda City VX 2021"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--sell position-absolute top-0 start-0 m-2"
+                      >Sell</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Honda City VX (2021)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 10,25,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2021
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >40,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Petrol
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Automatic
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-05" class="flex-shrink-0"
+                        >05 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+              <div class="col">
+                <article class="card sm-cars-card h-100">
+                  <div class="position-relative">
+                    <div class="ratio ratio-4x3 sm-cars-media">
+                      <img
+                        src="assets/img/category/cars.svg"
+                        class="sm-cars-ph"
+                        alt="Kia Seltos HTX 2022"
+                        loading="lazy"
+                      />
+                    </div>
+                    <span
+                      class="badge sm-cars-type sm-cars-type--exchange position-absolute top-0 start-0 m-2"
+                      >Exchange</span
+                    >
+                  </div>
+                  <div class="card-body d-flex flex-column p-3">
+                    <h3 class="sm-cars-name h6 mb-1">
+                      <a href="#" class="stretched-link text-decoration-none"
+                        >Kia Seltos HTX (2022)</a
+                      >
+                    </h3>
+                    <div class="d-flex align-items-center flex-wrap gap-2 mb-2">
+                      <span class="sm-cars-price">&#8377; 14,80,000</span
+                      ><span class="badge sm-cars-neg">Negotiable</span>
+                    </div>
+                    <ul
+                      class="sm-cars-meta row row-cols-2 g-1 list-unstyled mb-2"
+                    >
+                      <li class="col">
+                        <i class="bi bi-calendar3" aria-hidden="true"></i>2022
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-speedometer2" aria-hidden="true"></i
+                        >22,000 km
+                      </li>
+                      <li class="col">
+                        <i class="bi bi-fuel-pump-fill" aria-hidden="true"></i
+                        >Diesel
+                      </li>
+                      <li class="col">
+                        <i
+                          class="bi bi-gear-wide-connected"
+                          aria-hidden="true"
+                        ></i
+                        >Automatic
+                      </li>
+                    </ul>
+                    <div
+                      class="sm-cars-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                    >
+                      <span class="text-truncate"
+                        ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                        Jaipur, Rajasthan</span
+                      ><time datetime="2025-05-04" class="flex-shrink-0"
+                        >04 May 2025</time
+                      >
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <!-- Pagination (Bootstrap component; links carry ?page=N for the backend) -->
+            <nav aria-label="Cars pagination">
+              <ul
+                class="pagination sm-cars-pagination justify-content-center mt-4 mb-0"
+              >
+                <li class="page-item disabled">
+                  <span class="page-link" aria-label="Previous"
+                    ><i class="bi bi-chevron-left" aria-hidden="true"></i
+                  ></span>
+                </li>
+                <li class="page-item active">
+                  <a class="page-link" href="?page=1" aria-current="page">1</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="?page=2">2</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="?page=3">3</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="?page=4">4</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="?page=5">5</a>
+                </li>
+                <li class="page-item">
+                  <a class="page-link" href="?page=2" aria-label="Next"
+                    ><i class="bi bi-chevron-right" aria-hidden="true"></i
+                  ></a>
+                </li>
+              </ul>
+            </nav>
+          </div>
+          <!-- Cars listing end-->
+        </div>
+      </div>
+    </section>
+    <!-- Cars: Filters + Listing end-->
+
+    <!-- Exchange information start (STATIC, reusable on every category page).
+     Layout, classes and structure stay the same; only the parts marked "CATEGORY CONTENT" change per category
+     (e.g. Cars -> Mobiles -> Electronics). The backend can fill these parts dynamically. -->
+    <section class="sm-exinfo py-5" aria-labelledby="smExinfoTitle">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Heading (CATEGORY CONTENT: only the subheading may change) -->
+        <div class="mb-4 mb-lg-5">
+          <span class="sm-exinfo-label d-block mb-1">Exchange</span>
+          <h2 class="sm-exinfo-title mb-2" id="smExinfoTitle">
+            How Exchange Works
+          </h2>
+          <p class="sm-exinfo-sub mb-0">
+            Upgrade to something new by exchanging an item you already own.
+            Follow three simple steps to get started.
+          </p>
+        </div>
+
+        <!-- Three steps (Bootstrap grid) -->
+        <div class="row g-4 mb-4 pt-2">
+          <div class="col-12 col-md-4">
+            <article class="card sm-exinfo-card h-100 position-relative">
+              <span
+                class="badge rounded-pill sm-exinfo-step position-absolute top-0 start-0 translate-middle-y ms-4"
+                >STEP 1</span
+              >
+              <div class="card-body p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-exinfo-ico rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-car-front-fill" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-exinfo-card-title">List Your Item</h3>
+                <p class="sm-exinfo-card-text mb-0">
+                  Add your car with its basic details, upload photos and mention
+                  its expected value.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card sm-exinfo-card h-100 position-relative">
+              <span
+                class="badge rounded-pill sm-exinfo-step position-absolute top-0 start-0 translate-middle-y ms-4"
+                >STEP 2</span
+              >
+              <div class="card-body p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-exinfo-ico rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-arrow-left-right" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-exinfo-card-title">Find an Exchange Match</h3>
+                <p class="sm-exinfo-card-text mb-0">
+                  Explore available cars, compare values and connect directly
+                  with interested owners to discuss the exchange.
+                </p>
+              </div>
+            </article>
+          </div>
+          <div class="col-12 col-md-4">
+            <article class="card sm-exinfo-card h-100 position-relative">
+              <span
+                class="badge rounded-pill sm-exinfo-step position-absolute top-0 start-0 translate-middle-y ms-4"
+                >STEP 3</span
+              >
+              <div class="card-body p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-exinfo-ico rounded-3 d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-check-circle-fill" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-exinfo-card-title">
+                  Agree and Complete the Exchange
+                </h3>
+                <p class="sm-exinfo-card-text mb-0">
+                  Finalize the exchange value, verify the cars and documents,
+                  and complete the deal directly with the other owner.
+                </p>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- Example exchange (CATEGORY CONTENT: labels, item names, values, amount, images, button text) -->
+        <div class="sm-exinfo-example p-3 p-lg-4 mb-4">
+          <p class="sm-exinfo-example-title mb-3">
+            <i class="bi bi-lightbulb-fill" aria-hidden="true"></i>Example
+            Exchange
+          </p>
+          <div class="row g-3 align-items-center">
+            <div class="col-12 col-lg">
+              <div class="card sm-exinfo-item h-100">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                  <span class="sm-exinfo-thumb d-inline-flex"
+                    ><img
+                      src="assets/img/category/cars.svg"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <div class="flex-grow-1">
+                    <div class="sm-exinfo-item-label">Your Car</div>
+                    <div class="sm-exinfo-item-name text-truncate">
+                      Swift VDI (2020)
+                    </div>
+                    <div class="sm-exinfo-item-meta">
+                      Estimated Value: <strong>₹3,20,000</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-auto text-center sm-exinfo-extra">
+              <div class="sm-exinfo-extra-label">Additional Amount</div>
+              <div class="sm-exinfo-extra-amount">₹30,000</div>
+              <i
+                class="bi bi-arrow-right d-none d-lg-inline"
+                aria-hidden="true"
+              ></i
+              ><i class="bi bi-arrow-down d-lg-none" aria-hidden="true"></i>
+            </div>
+            <div class="col-12 col-lg">
+              <div class="card sm-exinfo-item h-100">
+                <div class="card-body d-flex align-items-center gap-3 p-3">
+                  <span class="sm-exinfo-thumb d-inline-flex"
+                    ><img
+                      src="assets/img/category/cars.svg"
+                      alt=""
+                      loading="lazy"
+                  /></span>
+                  <div class="flex-grow-1">
+                    <div class="sm-exinfo-item-label">Upgrade To</div>
+                    <div class="sm-exinfo-item-name text-truncate">
+                      Creta SX (2022)
+                    </div>
+                    <div class="sm-exinfo-item-meta">
+                      Listed Price: <strong>₹3,50,000</strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="col-12 col-lg-auto d-grid">
+              <a href="#" class="btn btn-sm-primary">List Your Item</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Trust indicators (same on every category) -->
+        <ul
+          class="sm-exinfo-trust list-unstyled d-flex flex-wrap justify-content-center gap-3 gap-md-4 gap-lg-5 mb-0 p-0"
+        >
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-tag-fill" aria-hidden="true"></i>100% Free Listing
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-chat-dots-fill" aria-hidden="true"></i>Direct Owner
+            Communication
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-shield-check" aria-hidden="true"></i>Verified Users
+          </li>
+          <li class="d-flex align-items-center gap-2">
+            <i class="bi bi-cash-coin" aria-hidden="true"></i>Zero Commission
+          </li>
+        </ul>
+      </div>
+    </section>
+    <!-- Exchange information end-->
+
+    <!-- SolveMonkey Assured start (STATIC, reusable on every category page).
+     Layout and classes stay the same; only the parts marked "CATEGORY CONTENT" change per category (backend fills them).
+     Do NOT show car-only points (32-point inspection, RC transfer) on Mobiles / Electronics pages. -->
+    <section class="sm-assured py-5" aria-labelledby="smAssuredTitle">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Heading -->
+        <div class="row align-items-end g-3 mb-4 mb-lg-5">
+          <div class="col-lg-7">
+            <span class="sm-assured-label d-block mb-1"
+              >Trust &amp; Assurance</span
+            >
+            <div class="d-flex align-items-baseline flex-wrap gap-2 gap-md-3">
+              <h2 class="sm-assured-title mb-0" id="smAssuredTitle">
+                SolveMonkey Assured
+              </h2>
+              <button
+                type="button"
+                class="btn btn-link sm-assured-what p-0"
+                data-bs-toggle="modal"
+                data-bs-target="#smAssuredModal"
+              >
+                What's this?
+              </button>
+            </div>
+          </div>
+          <div class="col-lg-5">
+            <!-- CATEGORY CONTENT: supporting text -->
+            <p class="sm-assured-sub mb-0">
+              Enjoy complete peace of mind with verified listings, transparent
+              pricing and a secure buying experience.
+            </p>
+          </div>
+        </div>
+
+        <!-- Four cards (Bootstrap grid: 1 / 2 / 4 per row) -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4">
+          <div class="col">
+            <article class="card sm-assured-card h-100">
+              <div class="card-body d-flex flex-column p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-assured-ico d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-star-fill" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-assured-card-title">32-Point Quality Checks</h3>
+                <p class="sm-assured-card-text">
+                  Every vehicle undergoes a comprehensive 32-point inspection
+                  covering the engine, chassis, transmission and other essential
+                  components.
+                </p>
+                <!-- Learn More: opens the assurance modal; the backend can point it to a detail page or a per-card modal instead -->
+                <button
+                  type="button"
+                  class="btn btn-link sm-assured-more p-0 mt-auto align-self-start"
+                  data-bs-toggle="modal"
+                  data-bs-target="#smAssuredModal"
+                >
+                  Learn More <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card sm-assured-card h-100">
+              <div class="card-body d-flex flex-column p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-assured-ico d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-arrow-left-right" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-assured-card-title">Instant Fair Exchange</h3>
+                <p class="sm-assured-card-text">
+                  Get a fair exchange valuation with transparent pricing and
+                  connect directly with owners to explore upgrade options.
+                </p>
+                <!-- Learn More: opens the assurance modal; the backend can point it to a detail page or a per-card modal instead -->
+                <button
+                  type="button"
+                  class="btn btn-link sm-assured-more p-0 mt-auto align-self-start"
+                  data-bs-toggle="modal"
+                  data-bs-target="#smAssuredModal"
+                >
+                  Learn More <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card sm-assured-card h-100">
+              <div class="card-body d-flex flex-column p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-assured-ico d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-shield-check" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-assured-card-title">Zero Broker Commission</h3>
+                <p class="sm-assured-card-text">
+                  Buy and sell directly with owners. No middlemen, no hidden
+                  broker fees and no unnecessary charges.
+                </p>
+                <!-- Learn More: opens the assurance modal; the backend can point it to a detail page or a per-card modal instead -->
+                <button
+                  type="button"
+                  class="btn btn-link sm-assured-more p-0 mt-auto align-self-start"
+                  data-bs-toggle="modal"
+                  data-bs-target="#smAssuredModal"
+                >
+                  Learn More <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card sm-assured-card h-100">
+              <div class="card-body d-flex flex-column p-4">
+                <!-- CATEGORY CONTENT: icon, title, text -->
+                <span
+                  class="sm-assured-ico d-inline-flex align-items-center justify-content-center mb-3"
+                  ><i class="bi bi-file-earmark-text" aria-hidden="true"></i
+                ></span>
+                <h3 class="sm-assured-card-title">Doorstep RC Transfer</h3>
+                <p class="sm-assured-card-text">
+                  Get assistance with registration transfer, insurance
+                  documentation and other essential paperwork from the comfort
+                  of your home.
+                </p>
+                <!-- Learn More: opens the assurance modal; the backend can point it to a detail page or a per-card modal instead -->
+                <button
+                  type="button"
+                  class="btn btn-link sm-assured-more p-0 mt-auto align-self-start"
+                  data-bs-toggle="modal"
+                  data-bs-target="#smAssuredModal"
+                >
+                  Learn More <span aria-hidden="true">&rarr;</span>
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- "What's this?" modal (Bootstrap Modal, no custom JS) -->
+    <div
+      class="modal fade sm-assured-modal"
+      id="smAssuredModal"
+      tabindex="-1"
+      aria-labelledby="smAssuredModalTitle"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title h5" id="smAssuredModalTitle">
+              What is SolveMonkey Assured?
+            </h2>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+              aria-label="Close"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- CATEGORY CONTENT: intro text and the four points (same wording as the cards) -->
+            <p>
+              SolveMonkey Assured is our promise of a safe and transparent
+              experience. Listings marked as assured go through extra checks so
+              you can buy, sell or exchange with confidence.
+            </p>
+            <ul class="list-unstyled mb-0">
+              <li class="d-flex gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i
+                ><span
+                  ><strong>32-Point Quality Checks:</strong> a detailed
+                  inspection of the key components.</span
+                >
+              </li>
+              <li class="d-flex gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i
+                ><span
+                  ><strong>Instant Fair Exchange:</strong> a fair valuation with
+                  transparent pricing.</span
+                >
+              </li>
+              <li class="d-flex gap-2 mb-2">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i
+                ><span
+                  ><strong>Zero Broker Commission:</strong> deal directly with
+                  owners, with no hidden fees.</span
+                >
+              </li>
+              <li class="d-flex gap-2">
+                <i class="bi bi-check-circle-fill" aria-hidden="true"></i
+                ><span
+                  ><strong>Doorstep RC Transfer:</strong> help with registration
+                  and paperwork.</span
+                >
+              </li>
+            </ul>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-sm-primary"
+              data-bs-dismiss="modal"
+            >
+              Got it
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- SolveMonkey Assured end-->
+
+    <!-- Top Valued Deals start (STATIC, reusable on every category page).
+     Same card layout everywhere; the backend fills the parts marked "CATEGORY CONTENT" for the active category
+     (Cars: km, fuel, transmission | Mobiles: storage, RAM, condition | Electronics: brand, specs, condition). -->
+    <section class="sm-deals py-5" aria-labelledby="smDealsTitle">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Heading + Explore All Deals -->
+        <div class="row align-items-end g-3 mb-4 mb-lg-5">
+          <div class="col-lg">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+              <span class="sm-deals-label">Best Value</span>
+              <span class="badge rounded-pill sm-deals-pill"
+                >Priced Below Market Rate</span
+              >
+            </div>
+            <h2 class="sm-deals-title mb-2" id="smDealsTitle">
+              Top Valued Deals
+            </h2>
+            <p class="sm-deals-sub mb-0">
+              Discover great value on verified listings with competitive prices.
+              Find quality products at prices worth exploring.
+            </p>
+          </div>
+          <div class="col-lg-auto">
+            <!-- Link to the deals / listing page of the active category -->
+            <a href="#" class="sm-deals-all"
+              >Explore All Deals <span aria-hidden="true">&rarr;</span></a
+            >
+          </div>
+        </div>
+
+        <!-- Four product cards (Bootstrap grid: 1 / 2 / 4 per row). Repeat .col in the backend loop -->
+        <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3 g-lg-4">
+          <div class="col">
+            <article class="card sm-deals-card h-100">
+              <div class="position-relative">
+                <!-- CATEGORY CONTENT: image (remove "sm-deals-ph" for real photos) -->
+                <div class="ratio ratio-4x3 sm-deals-media">
+                  <img
+                    src="assets/img/category/cars.svg"
+                    class="sm-deals-ph"
+                    alt="Honda City VX (2019)"
+                    loading="lazy"
+                  />
+                </div>
+                <span
+                  class="badge sm-deals-off position-absolute top-0 start-0 m-2"
+                  >₹45,000 below market</span
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <!-- CATEGORY CONTENT: name, details line, prices, location, highlight -->
+                <h3 class="sm-deals-name h6 mb-1">
+                  <a href="#" class="stretched-link text-decoration-none"
+                    >Honda City VX (2019)</a
+                  >
+                </h3>
+                <p class="sm-deals-meta mb-2">
+                  38,000 km &middot; Petrol &middot; Manual
+                </p>
+                <div class="d-flex align-items-baseline flex-wrap gap-2 mb-3">
+                  <span class="sm-deals-price">₹ 6,45,000</span
+                  ><s class="sm-deals-old">₹6,90,000</s>
+                </div>
+                <div
+                  class="sm-deals-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                >
+                  <span class="text-truncate"
+                    ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    Jaipur</span
+                  >
+                  <span class="sm-deals-hl sm-deals-hl--hot flex-shrink-0"
+                    ><i
+                      class="bi bi-lightning-charge-fill"
+                      aria-hidden="true"
+                    ></i>
+                    Great Price</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card sm-deals-card h-100">
+              <div class="position-relative">
+                <!-- CATEGORY CONTENT: image (remove "sm-deals-ph" for real photos) -->
+                <div class="ratio ratio-4x3 sm-deals-media">
+                  <img
+                    src="assets/img/category/cars.svg"
+                    class="sm-deals-ph"
+                    alt="Hyundai i20 Sportz (2021)"
+                    loading="lazy"
+                  />
+                </div>
+                <span
+                  class="badge sm-deals-off position-absolute top-0 start-0 m-2"
+                  >₹30,000 below market</span
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <!-- CATEGORY CONTENT: name, details line, prices, location, highlight -->
+                <h3 class="sm-deals-name h6 mb-1">
+                  <a href="#" class="stretched-link text-decoration-none"
+                    >Hyundai i20 Sportz (2021)</a
+                  >
+                </h3>
+                <p class="sm-deals-meta mb-2">
+                  28,000 km &middot; Petrol &middot; Manual
+                </p>
+                <div class="d-flex align-items-baseline flex-wrap gap-2 mb-3">
+                  <span class="sm-deals-price">₹ 5,80,000</span
+                  ><s class="sm-deals-old">₹6,10,000</s>
+                </div>
+                <div
+                  class="sm-deals-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                >
+                  <span class="text-truncate"
+                    ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    Jodhpur</span
+                  >
+                  <span class="sm-deals-hl sm-deals-hl--hot flex-shrink-0"
+                    ><i class="bi bi-fire" aria-hidden="true"></i> High
+                    Demand</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card sm-deals-card h-100">
+              <div class="position-relative">
+                <!-- CATEGORY CONTENT: image (remove "sm-deals-ph" for real photos) -->
+                <div class="ratio ratio-4x3 sm-deals-media">
+                  <img
+                    src="assets/img/category/cars.svg"
+                    class="sm-deals-ph"
+                    alt="Maruti Baleno Zeta (2020)"
+                    loading="lazy"
+                  />
+                </div>
+                <span
+                  class="badge sm-deals-off position-absolute top-0 start-0 m-2"
+                  >₹25,000 below market</span
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <!-- CATEGORY CONTENT: name, details line, prices, location, highlight -->
+                <h3 class="sm-deals-name h6 mb-1">
+                  <a href="#" class="stretched-link text-decoration-none"
+                    >Maruti Baleno Zeta (2020)</a
+                  >
+                </h3>
+                <p class="sm-deals-meta mb-2">
+                  31,000 km &middot; Petrol &middot; Automatic
+                </p>
+                <div class="d-flex align-items-baseline flex-wrap gap-2 mb-3">
+                  <span class="sm-deals-price">₹ 6,10,000</span
+                  ><s class="sm-deals-old">₹6,35,000</s>
+                </div>
+                <div
+                  class="sm-deals-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                >
+                  <span class="text-truncate"
+                    ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    Kota</span
+                  >
+                  <span class="sm-deals-hl sm-deals-hl--good flex-shrink-0"
+                    ><i class="bi bi-check-lg" aria-hidden="true"></i> 1st
+                    Owner</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+          <div class="col">
+            <article class="card sm-deals-card h-100">
+              <div class="position-relative">
+                <!-- CATEGORY CONTENT: image (remove "sm-deals-ph" for real photos) -->
+                <div class="ratio ratio-4x3 sm-deals-media">
+                  <img
+                    src="assets/img/category/cars.svg"
+                    class="sm-deals-ph"
+                    alt="Tata Tiago XZ+ (2022)"
+                    loading="lazy"
+                  />
+                </div>
+                <span
+                  class="badge sm-deals-off position-absolute top-0 start-0 m-2"
+                  >₹35,000 below market</span
+                >
+              </div>
+              <div class="card-body d-flex flex-column p-3">
+                <!-- CATEGORY CONTENT: name, details line, prices, location, highlight -->
+                <h3 class="sm-deals-name h6 mb-1">
+                  <a href="#" class="stretched-link text-decoration-none"
+                    >Tata Tiago XZ+ (2022)</a
+                  >
+                </h3>
+                <p class="sm-deals-meta mb-2">
+                  16,000 km &middot; CNG/Petrol &middot; Manual
+                </p>
+                <div class="d-flex align-items-baseline flex-wrap gap-2 mb-3">
+                  <span class="sm-deals-price">₹ 4,95,000</span
+                  ><s class="sm-deals-old">₹5,30,000</s>
+                </div>
+                <div
+                  class="sm-deals-foot d-flex justify-content-between align-items-center gap-2 border-top pt-2 mt-auto"
+                >
+                  <span class="text-truncate"
+                    ><i class="bi bi-geo-alt-fill" aria-hidden="true"></i>
+                    Jaipur</span
+                  >
+                  <span class="sm-deals-hl sm-deals-hl--good flex-shrink-0"
+                    ><i class="bi bi-patch-check-fill" aria-hidden="true"></i>
+                    CNG Verified</span
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Top Valued Deals end-->
+
+    <!-- Footer start-->
+    <footer class="sm-footer">
+      <div class="container-fluid px-3 px-lg-4 px-xl-5">
+        <!-- Footer top start-->
+        <div class="row g-4 g-xl-5 py-5">
+          <!-- Brand + contact start-->
+          <div class="col-12 col-lg-3 col-md-3">
+            <!-- Logo wrapper: fixed box, any logo size fits. Use the light-text logo version for dark background -->
+            <a
+              href="https://solvemonkey.com/"
+              class="sm-footer-logo d-inline-block mb-4"
+            >
+              <img src="solve-logo.png" alt="Solve Monkey" />
+            </a>
+            <ul class="list-unstyled mb-0 sm-footer-contact">
+              <li>
+                <span class="sm-footer-ico"><i class="bi bi-geo-alt"></i></span>
+                <span>747-C, Ghatgate Jaipur 302003 (Raj) India</span>
+              </li>
+              <li>
+                <span class="sm-footer-ico"
+                  ><i class="bi bi-telephone"></i
+                ></span>
+                <a href="tel:+917742224765">+91 7742224765</a>
+              </li>
+              <li>
+                <span class="sm-footer-ico"
+                  ><i class="bi bi-envelope"></i
+                ></span>
+                <a href="mailto:solvemonkey@gmail.com">solvemonkey@gmail.com</a>
+              </li>
+            </ul>
+          </div>
+          <!-- Brand + contact end-->
+
+          <!-- Categories links start (loop from backend categories) -->
+          <div class="col-6 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Categories</h3>
+            <ul class="list-unstyled mb-0 sm-footer-links">
+              <li>
+                <a href="https://solvemonkey.com/product-category/mobiles"
+                  >Mobiles</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/product-category/bikes"
+                  >Bikes</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/product-category/cars">Cars</a>
+              </li>
+              <li>
+                <a
+                  href="https://solvemonkey.com/product-category/computers-laptops"
+                  >Computers &amp; Laptops</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Categories links end-->
+
+          <!-- Help & support links start (set hrefs to your existing pages) -->
+          <div class="col-6 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Help &amp; support</h3>
+            <ul class="list-unstyled mb-0 sm-footer-links">
+              <li><a href="https://solvemonkey.com/contact">Contact</a></li>
+              <li><a href="https://solvemonkey.com/faq">FAQ</a></li>
+              <li>
+                <a href="https://solvemonkey.com/terms-and-conditions"
+                  >Terms and Conditions</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/privacy-policy"
+                  >Privacy Policy</a
+                >
+              </li>
+              <li>
+                <a href="https://solvemonkey.com/listing-policy"
+                  >Listing Policy</a
+                >
+              </li>
+            </ul>
+          </div>
+          <!-- Help & support links end-->
+
+          <!-- Newsletter start-->
+          <div class="col-12 col-lg-3 col-md-3">
+            <h3 class="sm-footer-title">Newsletter</h3>
+            <p class="sm-footer-text">
+              Be the first one to know news, offers and events weekly in your.
+              Unsubscribe whenever you like with one click.
+            </p>
+
+            <!-- Keep your existing newsletter form action / field names here -->
+            <form class="sm-news-form" action="#" method="post">
+              <label for="smNewsEmail" class="visually-hidden"
+                >Email address</label
+              >
+              <input
+                type="email"
+                id="smNewsEmail"
+                name="email"
+                class="form-control"
+                placeholder="Your Email Address"
+                required
+              />
+              <button type="submit" class="btn btn-sm-primary">Submit</button>
+            </form>
+
+            <!-- Social icons -->
+            <div class="d-flex gap-2 mt-3">
+              <a href="#" class="sm-social" aria-label="Facebook"
+                ><i class="bi bi-facebook"></i
+              ></a>
+              <a href="#" class="sm-social" aria-label="YouTube"
+                ><i class="bi bi-youtube"></i
+              ></a>
+            </div>
+          </div>
+          <!-- Newsletter end-->
+        </div>
+        <!-- Footer top end-->
+
+        <!-- Footer bottom start-->
+        <div class="sm-footer-bottom text-center">
+          <p class="mb-0">
+            Copyright &copy; Solve Monkey 2026.
+            <a href="#">Softhunters Technology</a>
+          </p>
+        </div>
+        <!-- Footer bottom end-->
+      </div>
+
+      <!-- Back to top (pure CSS smooth scroll, no JS) -->
+      <a href="#" class="sm-top" aria-label="Back to top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </footer>
+    <!-- Footer end-->
+
+    <script src="home.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Brings the active tab into view on small screens (needed for categories that sit off-screen, e.g. Electronics) -->
+    <script>
+      (function () {
+        var nav = document.querySelector(".sm-cars-tabs-nav");
+        var active = nav && nav.querySelector(".active");
+        if (active)
+          nav.scrollLeft =
+            active.parentElement.offsetLeft -
+            (nav.clientWidth - active.offsetWidth) / 2;
+      })();
+    </script>
+    <script>
+      (function () {
+        var range = document.getElementById("smCarsPriceRange"),
+          max = document.getElementById("smCarsPriceMax");
+        if (!range || !max) return;
+        range.addEventListener("input", function () {
+          max.value = range.value * 100000;
+        });
+        max.addEventListener("input", function () {
+          var v = Math.round(max.value / 100000);
+          range.value = Math.min(Math.max(v, range.min), range.max);
+        });
+      })();
+    </script>
+  </body>
+</html>

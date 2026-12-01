@@ -1,0 +1,188 @@
+/* ===== Car details page start (append to style.css; global :root variables only)
+   Layout comes from Bootstrap (grid, card, carousel, ratio, badge, buttons, utilities).
+   The "Similar Cars" cards reuse the sm-cars-* card styles from the cars listing page. ===== */
+.sm-cardetail {
+  --sm-cardetail-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff);   /* scoped, not :root */
+  background: var(--bg-light-one);
+  padding: 5.75rem 0 2.5rem;                                   /* top space clears the fixed navbar */
+}
+@media (min-width: 992px) { .sm-cardetail { padding-top: 6.25rem; } }
+.sm-cardetail-similar { background: var(--bg-light-one); padding: 0 0 3rem; }
+
+/* Breadcrumb (Bootstrap component, only its variables are set) */
+.sm-cardetail-breadcrumb { --bs-breadcrumb-divider: '\203A'; --bs-breadcrumb-item-padding-x: .45rem; --bs-breadcrumb-item-active-color: var(--heading-color); --bs-breadcrumb-divider-color: var(--paragraph-color); font-size: .85rem; }
+.sm-cardetail-breadcrumb a { color: var(--paragraph-color); text-decoration: none; }
+.sm-cardetail-breadcrumb a:hover { color: var(--main-color-one); }
+.sm-cardetail-breadcrumb .active { font-weight: 700; }
+
+/* Both columns may shrink: nothing inside (thumbnails, long text) can widen the page */
+.sm-cardetail-main, .sm-cardetail .col-lg-4 { min-width: 0; }
+
+/* ---------- Cards and headings ---------- */
+.sm-cardetail-card { --bs-card-border-color: var(--sm-cardetail-line); --bs-card-border-radius: 16px; box-shadow: 0 2px 10px rgba(16, 24, 40, .05); }
+.sm-cardetail-h { display: flex; align-items: center; gap: .6rem; margin-bottom: 1rem; font-family: var(--heading-font); font-weight: 700; font-size: 1.05rem; color: var(--heading-color); }
+.sm-cardetail-h::before { content: ""; width: 4px; height: 1.15em; border-radius: 2px; background: var(--main-color-one); flex: 0 0 auto; }
+.sm-cardetail-h .bi { color: var(--main-color-one); }
+.sm-cardetail-h--lg { font-size: 1.3rem; margin-bottom: 1.25rem; }
+
+/* ---------- Gallery: one carousel, thumbnails are its indicators ---------- */
+.sm-cardetail-stage .carousel-inner { border-radius: 16px; background: linear-gradient(135deg, #EEF4FB, #F8FAFD); }
+.sm-cardetail-ratio { --bs-aspect-ratio: 75%; }                                 /* 4:3 on phones */
+@media (min-width: 768px) { .sm-cardetail-ratio { --bs-aspect-ratio: 56.25%; } } /* 16:9 from tablet up */
+.sm-cardetail-ratio img { object-fit: cover; }
+.sm-cardetail-ratio img.sm-cardetail-ph, .sm-cardetail-thumbs img.sm-cardetail-ph { object-fit: contain; padding: 10px; }   /* placeholder only: remove the class for real photos */
+.sm-cardetail-count { position: absolute; right: .75rem; bottom: .75rem; padding: .25rem .65rem; border-radius: 8px; background: rgba(4, 10, 27, .7); color: #fff; font-size: .8rem; font-weight: 600; }
+.sm-cardetail-ctrl { width: 42px; height: 42px; top: 50%; bottom: auto; margin: 0 .75rem; transform: translateY(-50%); border-radius: 50%; opacity: 1; display: flex; align-items: center; justify-content: center; background: rgba(255, 255, 255, .92); color: var(--heading-color); box-shadow: 0 2px 8px rgba(16, 24, 40, .2); }
+.sm-cardetail-ctrl:hover, .sm-cardetail-ctrl:focus-visible { background: var(--main-color-one); color: #fff; opacity: 1; }
+/* Thumbnails: override Bootstrap's dash-style indicators; one row that scrolls inside its own box */
+.sm-cardetail-thumbs { position: static; z-index: auto; display: flex; justify-content: flex-start; gap: .5rem; max-width: 100%; margin: .75rem 0 0; padding: .25rem .25rem .5rem; overflow-x: auto; scrollbar-width: thin; }
+.sm-cardetail-thumbs [data-bs-target] {
+  box-sizing: border-box; flex: 0 0 88px; width: 88px; height: auto; aspect-ratio: 4 / 3; margin: 0; padding: 2px; text-indent: 0; overflow: hidden;
+  background: #fff; border: 2px solid transparent; border-radius: 10px; opacity: .6; transition: opacity .2s ease, border-color .2s ease;
+}
+.sm-cardetail-thumbs [data-bs-target]:hover { opacity: 1; }
+.sm-cardetail-thumbs [data-bs-target].active { opacity: 1; border-color: var(--main-color-one); }
+.sm-cardetail-thumbs img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 7px; pointer-events: none; }
+@media (min-width: 768px) { .sm-cardetail-thumbs [data-bs-target] { flex-basis: 104px; width: 104px; } }
+
+/* ---------- Basic info, quick specs, price ---------- */
+.sm-cardetail-title { font-family: var(--heading-font); font-weight: 700; color: var(--heading-color); font-size: clamp(1.15rem, 1rem + .7vw, 1.5rem); line-height: 1.3; }
+.sm-cardetail-meta { font-size: .85rem; color: var(--paragraph-color); }
+.sm-cardetail-meta .bi { color: var(--main-color-one); margin-right: .25rem; }
+.sm-cardetail-price { font-family: var(--heading-font); font-weight: 700; font-size: clamp(1.6rem, 1.3rem + 1vw, 2.1rem); line-height: 1.1; color: var(--main-color-one); }
+/* .sm-cardetail-pill ,.sm-cars-neg { padding: .4rem .65rem; background: var(--bg-light-one); border: 1px solid var(--sm-cardetail-line); color: var(--paragraph-color-four); font-size: .72rem; font-weight: 600; } */
+.sm-cardetail-tile { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .15rem; height: 100%; padding: .75rem .35rem; text-align: center; background: var(--bg-light-one); border: 1px solid var(--sm-cardetail-line); border-radius: 12px; }
+.sm-cardetail-tile .bi { color: var(--main-color-one); font-size: 1.15rem; }
+.sm-cardetail-tile strong { font-size: .85rem; color: var(--heading-color); }
+.sm-cardetail-tile span { font-size: .72rem; color: var(--paragraph-color); }
+.sm-cardetail-pbox { display: flex; flex-direction: column; height: 100%; padding: .7rem .9rem; background: var(--bg-light-one); border: 1px solid var(--sm-cardetail-line); border-radius: 12px; }
+.sm-cardetail-pbox span { font-size: .72rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--paragraph-color); }
+.sm-cardetail-pbox strong { font-family: var(--heading-font); font-size: 1.1rem; color: var(--heading-color); }
+.sm-cardetail-pbox--main { background: color-mix(in srgb, var(--main-color-one) 8%, #fff); border-color: color-mix(in srgb, var(--main-color-one) 30%, #fff); }
+.sm-cardetail-pbox--main strong { color: var(--main-color-one); }
+.sm-cardetail-pbox--save strong { color: #1B8A55; }
+.sm-cardetail-pbox--save .tag-good { display: inline-block; margin-top: .25rem; padding: .2rem .5rem; background: #DCF5E7; color: #1B8A55; font-size: .65rem; font-weight: 700; text-transform: uppercase; border-radius: 6px; }
+
+/* ---------- Specifications (two-column table made with the grid) ---------- */
+.sm-cardetail-specs { border: 1px solid var(--sm-cardetail-line); border-radius: 12px; overflow: hidden; }
+.sm-cardetail-spec { padding: .7rem 1rem; }
+.sm-cardetail-spec + .sm-cardetail-spec { border-top: 1px solid var(--sm-cardetail-line); }
+.sm-cardetail-spec dt { font-size: .75rem; font-weight: 500; color: var(--paragraph-color); }
+.sm-cardetail-spec dd { margin: 0; font-size: .92rem; font-weight: 600; color: var(--heading-color); }
+@media (min-width: 576px) {
+  .sm-cardetail-spec:nth-child(2) { border-top: 0; }
+  .sm-cardetail-spec:nth-child(odd) { border-right: 1px solid var(--sm-cardetail-line); }
+}
+
+/* ---------- Features (Bootstrap badges), border highlight on hover ---------- */
+.sm-cardetail-feat { padding: .5rem .85rem; background: var(--bg-light-one); border: 1px solid var(--sm-cardetail-line); color: var(--paragraph-color-four); font-size: .82rem; font-weight: 600; transition: border-color .2s ease, background .2s ease; }
+.sm-cardetail-feat .bi { color: var(--main-color-one); margin-right: .35rem; }
+.sm-cardetail-feat:hover { border-color: var(--main-color-one); background: #fff; }
+
+/* ---------- Description, map ---------- */
+.sm-cardetail-desc { font-size: .95rem; line-height: 1.75; color: var(--paragraph-color-two); }
+.sm-cardetail-desc p { margin-bottom: .85rem; }
+.sm-cardetail-map { min-height: 200px; gap: .25rem; border: 1px solid var(--sm-cardetail-line); border-radius: 12px; background-color: var(--bg-light-one); background-image: linear-gradient(var(--sm-cardetail-line) 1px, transparent 1px), linear-gradient(90deg, var(--sm-cardetail-line) 1px, transparent 1px); background-size: 32px 32px; }
+.sm-cardetail-map .bi { font-size: 2.4rem; color: var(--main-color-one); }
+.sm-cardetail-map strong { font-size: .95rem; color: var(--heading-color); }
+.sm-cardetail-map span { font-size: .8rem; color: var(--paragraph-color); }
+
+/* ---------- Right column: STICKY on desktop only ---------- */
+@media (min-width: 992px) {
+  .sm-cardetail-sticky {
+    position: sticky; top: 88px;                                
+    padding: 2px 4px 6px; margin: -2px -4px -6px;
+  }
+}
+/* @media (min-width: 992px) {
+  .sm-cardetail .row { align-items: flex-start; }  
+
+  .sm-cardetail-side {
+    position: sticky;
+    top: 88px;               
+    align-self: flex-start;  
+  }
+
+  .sm-cardetail-sticky {
+    position: static;        
+    margin: 0;
+    padding: 0;
+  }
+} */
+.sm-cardetail-avatar { width: 60px; height: 60px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-dark-two); color: #fff; font-family: var(--heading-font); font-weight: 700; font-size: 1.4rem; }
+.sm-cardetail-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+.sm-cardetail-seller { font-family: var(--heading-font); font-weight: 700; color: var(--heading-color); }
+.sm-cardetail-verified { padding: .3rem .5rem; background: #DCF5E7; color: #1B8A55; font-size: .68rem; font-weight: 700; text-transform: uppercase; }
+.sm-cardetail-sub { font-size: .8rem; color: var(--paragraph-color); }
+.sm-cardetail-stat { display: flex; flex-direction: column; height: 100%; padding: .6rem .25rem; background: var(--bg-light-one); border: 1px solid var(--sm-cardetail-line); border-radius: 12px; }
+.sm-cardetail-stat strong { font-family: var(--heading-font); font-size: 1rem; color: var(--heading-color); }
+.sm-cardetail-stat span { font-size: .7rem; color: var(--paragraph-color); line-height: 1.25; }
+.sm-cardetail-phone { padding: .55rem .6rem .55rem .9rem; background: var(--bg-light-one); border: 1px solid var(--sm-cardetail-line); border-radius: 12px; font-weight: 600; font-size: .92rem; color: var(--heading-color); }
+.sm-cardetail-phone .bi { color: var(--main-color-one); }
+.sm-cardetail-btn { padding: .65rem 1rem; border-radius: 10px; font-family: var(--heading-font); font-weight: 600; font-size: .92rem; }
+.sm-cardetail-btn--dark { --bs-btn-color: #fff; --bs-btn-bg: var(--bg-dark-two); --bs-btn-border-color: var(--bg-dark-two); --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--bg-dark-one); --bs-btn-hover-border-color: var(--bg-dark-one); --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--bg-dark-one); }
+.sm-cardetail-btn--soft { --bs-btn-color: color-mix(in srgb, var(--main-color-one) 85%, #000); --bs-btn-bg: color-mix(in srgb, var(--main-color-one) 10%, #fff); --bs-btn-border-color: color-mix(in srgb, var(--main-color-one) 30%, #fff); --bs-btn-hover-color: #fff; --bs-btn-hover-bg: var(--main-color-one); --bs-btn-hover-border-color: var(--main-color-one); --bs-btn-active-color: #fff; --bs-btn-active-bg: var(--main-color-one); }
+.sm-cardetail-emi > div { display: flex; justify-content: space-between; gap: .75rem; padding: .35rem 0; font-size: .88rem; }
+.sm-cardetail-emi dt { font-weight: 400; color: var(--paragraph-color); }
+.sm-cardetail-emi dd { margin: 0; font-weight: 600; color: var(--heading-color); }
+.sm-cardetail-emi .sm-cardetail-emi-total { margin-top: .35rem; padding-top: .6rem; border-top: 1px dashed var(--sm-cardetail-line); align-items: baseline; }
+.sm-cardetail-emi-total dt { font-weight: 600; color: var(--heading-color); }
+.sm-cardetail-emi-total dd { font-family: var(--heading-font); font-size: 1.25rem; color: var(--main-color-one); }
+.sm-cardetail-note { margin-top: .5rem; font-size: .72rem; color: var(--paragraph-color); }
+.sm-cardetail-safe { --bs-card-bg: color-mix(in srgb, var(--main-color-three) 16%, #fff); --bs-card-border-color: color-mix(in srgb, var(--main-color-three) 55%, #fff); --bs-card-border-radius: 16px; }
+.sm-cardetail-safe ul li { position: relative; padding-left: 1.1rem; margin-bottom: .55rem; font-size: .85rem; line-height: 1.5; color: var(--paragraph-color-four); }
+.sm-cardetail-safe ul li:last-child { margin-bottom: 0; }
+.sm-cardetail-safe ul li::before { content: ""; position: absolute; left: 0; top: .5em; width: 6px; height: 6px; border-radius: 50%; background: var(--main-color-one); }
+@media (prefers-reduced-motion: reduce) { .sm-cardetail-thumbs [data-bs-target], .sm-cardetail-feat { transition: none; } }
+/* ===== Car details page end ===== */
+
+
+/* ===== Car details: Similar Cars in Jaipur (Section B) start
+   Self-contained: it styles the card markup of this section (classes sm-cars-card, sm-cars-media, sm-cars-type ...)
+   only inside .sm-cardetail-similar, so it does not depend on the cars listing CSS and cannot change the listing page.
+   If this block is added, you can delete the single ".sm-cardetail-similar { ... }" line from sm-cardetail.css. ===== */
+.sm-cardetail-similar {
+  --sm-sim-line: color-mix(in srgb, var(--paragraph-color-three) 55%, #fff);   /* scoped, not :root */
+  background: var(--bg-light-one);
+  padding: 0 0 3rem;
+}
+
+/* Heading (orange accent bar) */
+.sm-cardetail-similar .sm-cardetail-h { display: flex; align-items: center; gap: .6rem; margin-bottom: 1.25rem; font-family: var(--heading-font); font-weight: 700; font-size: 1.3rem; color: var(--heading-color); }
+.sm-cardetail-similar .sm-cardetail-h::before { content: ""; flex: 0 0 auto; width: 4px; height: 1.15em; border-radius: 2px; background: var(--main-color-one); }
+
+/* Card (Bootstrap card + ratio; the grid is row-cols-1 / sm-2 / lg-4 in the HTML) */
+.sm-cardetail-similar .sm-cars-card {
+  --bs-card-border-color: var(--sm-sim-line); --bs-card-border-radius: 16px; --bs-card-inner-border-radius: 15px;
+  box-shadow: 0 2px 10px rgba(16, 24, 40, .05);
+  transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+}
+.sm-cardetail-similar .sm-cars-card:hover {
+  transform: translateY(-4px); border-color: color-mix(in srgb, var(--main-color-one) 35%, #fff);
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--main-color-one) 14%, transparent);
+}
+
+/* Image: fixed 4:3 wrapper, any backend image is cropped to fit (never stretched, never overflows) */
+.sm-cardetail-similar .sm-cars-media { background: linear-gradient(135deg, #EEF4FB, #F8FAFD); border-radius: 15px 15px 0 0; overflow: hidden; }
+.sm-cardetail-similar .sm-cars-media img { object-fit: cover; }
+.sm-cardetail-similar .sm-cars-media img.sm-cars-ph { object-fit: contain; padding: 12px; }   /* placeholder drawing only: remove the class for real photos */
+
+/* Badge: Sell / Exchange / Rent */
+.sm-cardetail-similar .sm-cars-type { padding: .35rem .6rem; border-radius: 6px; font-size: .68rem; font-weight: 700; letter-spacing: .3px; text-transform: uppercase; }
+.sm-cardetail-similar .sm-cars-type--sell     { background: var(--main-color-one); color: #fff; }
+.sm-cardetail-similar .sm-cars-type--exchange { background: var(--bg-dark-two); color: #fff; }
+.sm-cardetail-similar .sm-cars-type--rent     { background: var(--secondary-color); color: var(--heading-color); }
+
+/* Text */
+.sm-cardetail-similar .sm-cars-name { font-family: var(--heading-font); font-weight: 600; font-size: .98rem; }
+.sm-cardetail-similar .sm-cars-name a { color: var(--heading-color); }
+/* .sm-cardetail-similar .sm-cars-name a:hover { color: var(--main-color-one); } */
+.sm-cardetail-similar .sm-cars-price { font-family: var(--heading-font); font-weight: 700; font-size: 1.15rem; color: var(--main-color-one); }
+.sm-cardetail-similar .sm-cars-meta li { display: flex; align-items: center; gap: .4rem; font-size: .78rem; color: var(--paragraph-color-two); }
+/* .sm-cardetail-similar .sm-cars-meta .bi { color: var(--main-color-one); } */
+
+@media (prefers-reduced-motion: reduce) {
+  .sm-cardetail-similar .sm-cars-card { transition: none; }
+  .sm-cardetail-similar .sm-cars-card:hover { transform: none; }
+}
+/* ===== Car details: Similar Cars in Jaipur (Section B) end ===== */
